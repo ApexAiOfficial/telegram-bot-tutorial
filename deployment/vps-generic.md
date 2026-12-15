@@ -44,7 +44,7 @@ Pin package versions in `requirements.txt` for reproducibility.  Ensure you are 
 
 ## Step 4 – Configure Gunicorn and PTB webhook
 
-When deploying on a VPS you can run your bot using PTB’s built‑in webhook server or behind **Gunicorn** with a minimal web framework like Flask or FastAPI.  Here is a simple approach using PTB’s `run_webhook()`:
+When deploying on a VPS you can run your bot using PTB’s built-in webhook server or behind **Gunicorn** with a minimal web framework like Flask or FastAPI.  Here is a simple approach using PTB’s `run_webhook()`:
 
 Create `examples/11-webhook-deploy/bot.py` (if not already) that calls:
 

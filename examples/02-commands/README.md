@@ -1,6 +1,6 @@
 # 02 – Commands
 
-This example demonstrates how to register multiple command handlers and a message handler while still echoing non‑command messages.  New commands include `/help` and `/caps` (convert text to uppercase).
+This example demonstrates how to register multiple command handlers and a message handler while still echoing non-command messages.  New commands include `/help` and `/caps` (convert text to uppercase).
 
 ## Files
 

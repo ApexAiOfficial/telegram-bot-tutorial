@@ -24,7 +24,7 @@ This capstone example combines several features learned throughout the tutorial:
 
 * Combined inline keyboards and conversation handlers into a cohesive user flow.
 * Added persistent storage using `PicklePersistence`.
-* Allowed re‑entering the conversation handler when pressing **Update favourite colour** again.
+* Allowed re-entering the conversation handler when pressing **Update favourite colour** again.
 
 ## Common mistakes
 

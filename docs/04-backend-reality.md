@@ -2,11 +2,11 @@
 
 ## What you will build
 
-In this chapter you will look under the hood of your bot.  You will not change any behaviour from the previous stage, but you will learn how the **python‑telegram‑bot** framework runs your code, how updates are dispatched, and why asynchronous programming is important.  Understanding the runtime model will help you design more advanced bots later.
+In this chapter you will look under the hood of your bot.  You will not change any behaviour from the previous stage, but you will learn how the **python-telegram-bot** framework runs your code, how updates are dispatched, and why asynchronous programming is important.  Understanding the runtime model will help you design more advanced bots later.
 
 ## Why this concept exists
 
-When a bot receives an update from Telegram, the framework must parse it, decide which handler should run, execute that handler, and then send the result back to Telegram.  This process can happen many times per second, and long‑running operations may block other handlers unless you use asynchronous code.  Knowing the backend reality helps you avoid pitfalls like blocking the event loop or mixing polling and webhooks.
+When a bot receives an update from Telegram, the framework must parse it, decide which handler should run, execute that handler, and then send the result back to Telegram.  This process can happen many times per second, and long-running operations may block other handlers unless you use asynchronous code.  Knowing the backend reality helps you avoid pitfalls like blocking the event loop or mixing polling and webhooks.
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ When a bot receives an update from Telegram, the framework must parse it, decide
 
 * `Application` – orchestrates the event loop and dispatcher.
 * `Dispatcher` – routes updates to handlers based on filters.
-* `Context` – object that carries per‑update state and helps schedule background jobs.
+* `Context` – object that carries per-update state and helps schedule background jobs.
 * `async` handlers – functions defined with `async def` that can await other coroutines.
 
 You will inspect the code from the previous stage to see where these components fit in.
@@ -38,9 +38,9 @@ Handlers defined with `async def` can `await` other asynchronous functions witho
 
 ### Concurrency pitfalls
 
-- **Blocking code**: Avoid long `sleep` calls or CPU‑heavy loops inside handlers.  Blocking the event loop delays handling of other messages.
+- **Blocking code**: Avoid long `sleep` calls or CPU-heavy loops inside handlers.  Blocking the event loop delays handling of other messages.
 - **Shared state**: If you store data in a global variable, make sure to handle concurrent access.  For simple bots we use local variables or context to avoid race conditions.
-- **Mixing polling and webhooks**: Only one transport (polling or webhook) can be active at a time.  If you call `run_polling()` and then set a webhook, Telegram will continue sending updates to your webhook endpoint but your bot will still poll, causing duplicate updates.  Always remove the webhook when you switch to polling and vice versa.
+- **Mixing polling and webhooks**: Only one transport (polling or webhook) can be active at a time.  While a webhook is set, Telegram refuses `getUpdates`: a bot that keeps polling gets a conflict error and receives nothing, while updates go to the webhook.  Delete the webhook before you switch to polling, and stop polling before you set a webhook.
 
 ## What just happened
 

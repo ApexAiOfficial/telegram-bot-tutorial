@@ -6,7 +6,7 @@ In this chapter you will learn how to create **inline keyboards** and respond to
 
 ## Why this concept exists
 
-Bots become more user‑friendly when they offer buttons for common actions.  Inline keyboards reduce user typing, avoid command typos, and enable conversational interfaces.  Handling callback queries properly ensures responsive and compliant behaviour (Telegram expects you to call `answerCallbackQuery`).
+Bots become more user-friendly when they offer buttons for common actions.  Inline keyboards reduce user typing, avoid command typos, and enable conversational interfaces.  Handling callback queries properly ensures responsive and compliant behaviour (Telegram expects you to call `answerCallbackQuery`).
 
 ## Prerequisites
 

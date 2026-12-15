@@ -6,7 +6,7 @@ You will extend your bot to support multiple **commands** beyond `/start`.  Comm
 
 ## Why this concept exists
 
-Handlers are the core abstraction in **python‑telegram‑bot**.  A handler tells the dispatcher “when you see an update matching this filter, call this function”.  Commands provide a simple user interface for features and are automatically recognized by Telegram clients.  Filters keep your handlers focused and prevent unintended triggers.
+Handlers are the core abstraction in **python-telegram-bot**.  A handler tells the dispatcher “when you see an update matching this filter, call this function”.  Commands provide a simple user interface for features and are automatically recognized by Telegram clients.  Filters keep your handlers focused and prevent unintended triggers.
 
 ## Prerequisites
 
@@ -56,7 +56,7 @@ Handlers are the core abstraction in **python‑telegram‑bot**.  A handler tel
            await update.message.reply_text("Usage: /caps <text>")
 
    async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-       # Echo any non‑command text
+       # Echo any non-command text
        if update.message and update.message.text:
            await update.message.reply_text(update.message.text)
 
@@ -75,7 +75,7 @@ Handlers are the core abstraction in **python‑telegram‑bot**.  A handler tel
    ```bash
    python bot.py
    ```
-4. **Talk to your bot**: Send `/help` and `/caps hello world` to see the responses.  Non‑command messages will still be echoed.
+4. **Talk to your bot**: Send `/help` and `/caps hello world` to see the responses.  Non-command messages will still be echoed.
 
 ## Verify it
 
@@ -97,8 +97,8 @@ You created new **command handlers** to respond to specific slash commands.  You
 
 If commands do not trigger:
 
-- Ensure your bot is added as administrator in group chats for commands starting with `/` to work.
-- Verify that your Telegram client is not in **privacy mode** for group bots; commands may be hidden unless preceded by the bot’s username (e.g. `/help@YourBotName`).
+- In a group, a bot with **privacy mode** on (the default) still receives commands addressed to it, such as `/help@YourBotName`; it does not need to be an administrator for that.
+- Privacy mode is a setting of the bot, not of anyone's Telegram app.  To let the bot see every group message, turn privacy mode off with BotFather's `/setprivacy`, or make the bot an administrator.
 
 ## Where it fits in the lifecycle
 

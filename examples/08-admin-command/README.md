@@ -23,7 +23,7 @@ In some bots you need to restrict certain commands to trusted users (administrat
 
 ## What changed since the previous examples
 
-* Introduced environment variable `ADMIN_IDS` containing a comma‑separated list of authorised user IDs.
+* Introduced environment variable `ADMIN_IDS` containing a comma-separated list of authorised user IDs.
 * Added a handler that checks `update.effective_user.id` against this set before proceeding.
 
 ## Common mistakes

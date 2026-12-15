@@ -11,7 +11,7 @@ Bots can quickly become targets for abuse: leaked tokens allow attackers to hija
 ## Prerequisites
 
 * Complete Stage 8 (State and persistence).
-* Familiarity with `.env` files and how to load them using `python‑dotenv`.
+* Familiarity with `.env` files and how to load them using `python-dotenv`.
 
 ## Key practices
 
@@ -48,7 +48,7 @@ Provide clear instructions for adding your own Telegram user ID to `ADMIN_IDS` i
 
 ### 4. Validate webhooks
 
-When running a webhook you can set a **secret token** so that Telegram includes an `X‑Telegram‑Bot‑Api‑Secret-Token` header with each request.  Check this header in your code before processing the update.  This prevents random HTTP requests from being treated as updates.
+When running a webhook you can set a **secret token** so that Telegram includes an `X-Telegram-Bot-Api-Secret-Token` header with each request.  Check this header in your code before processing the update.  This prevents random HTTP requests from being treated as updates.
 
 ### 5. Handle sensitive data carefully
 
@@ -60,7 +60,7 @@ You learned how to establish a security baseline for your bots: keep tokens out 
 
 ## Common mistakes
 
-- **Committing `.env`** to version control.  Always double‑check before pushing code.
+- **Committing `.env`** to version control.  Always double-check before pushing code.
 - **Hardcoding admin IDs** in source files.  Instead, use environment variables.
 - **Ignoring webhook headers**.  Without validating the secret token, your bot could process malicious requests.
 - **Logging full updates** in production.  While convenient during debugging, it may expose private information.
@@ -75,7 +75,7 @@ If your bot suddenly stops responding or behaves unexpectedly:
 
 ## Where it fits in the lifecycle
 
-Security is a cross‑cutting concern.  It affects every stage from the initial setup to deployment and beyond.  This chapter emphasises **responsible use** and safe handling of credentials.
+Security is a cross-cutting concern.  It affects every stage from the initial setup to deployment and beyond.  This chapter emphasises **responsible use** and safe handling of credentials.
 
 ## Next step
 

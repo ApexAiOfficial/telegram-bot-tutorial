@@ -1,17 +1,17 @@
 # Telegram Bot Tutorial
 
-Welcome to the **Telegram Bot Tutorial** repository. This project is a comprehensive, beginner‑friendly guide to building Telegram bots with **Python** using the `python‑telegram‑bot` framework.  It takes you from **absolute zero**—no prior Python or Telegram experience required—to a functional, deployable bot.  Along the way you will learn how the Bot API works behind the scenes, how to structure and secure your code, and how to avoid the common pitfalls that frustrate new developers.
+Welcome to the **Telegram Bot Tutorial** repository. This project is a comprehensive, beginner-friendly guide to building Telegram bots with **Python** using the `python-telegram-bot` framework.  It takes you from **absolute zero**—no prior Python or Telegram experience required—to a functional, deployable bot.  Along the way you will learn how the Bot API works behind the scenes, how to structure and secure your code, and how to avoid the common pitfalls that frustrate new developers.
 
 ## What you'll learn
 
 * **Set up your environment** using Python 3.13 and a virtual environment (`venv`).
 * **Create a bot** using BotFather and keep its token secret with a `.env` file and `.gitignore`.
 * **Understand the Telegram Bot API** and the lifecycle of an update: from user input, through Telegram’s servers, to your backend, into a handler, through your business logic and back to the user.  The mental model introduced in `docs/00-overview-and-mental-model.md` appears in both prose and diagram form.
-* **Build bots incrementally.** Start with a simple echo bot, then add command handling, inline keyboards, callback queries, conversation state, persistence and admin‑only commands.  Each stage is a runnable example in `examples/` with a corresponding tutorial chapter in `docs/`.
+* **Build bots incrementally.** Start with a simple echo bot, then add command handling, inline keyboards, callback queries, conversation state, persistence and admin-only commands.  Each stage is a runnable example in `examples/` with a corresponding tutorial chapter in `docs/`.
 * **Compare long polling and webhooks** and learn when to use each.  Develop locally with polling and deploy publicly with webhooks.  See the [Comparisons Reference](docs/comparisons.md) for framework, hosting, and persistence matrices.
-* **Deploy a bot** using the canonical PaaS (Render’s paid tier) with webhooks.  Learn why the free tier is demo‑grade only and why paid services or a VPS are required for reliability ([Render Free web services documentation](https://render.com/docs/free)).
+* **Deploy a bot** using the canonical PaaS (Render’s paid tier) with webhooks.  Learn why the free tier is demo-grade only and why paid services or a VPS are required for reliability ([Render Free web services documentation](https://render.com/docs/free)).
 * **Structure your project** for maintainability.  Stage 5 introduces a modular structure with separate handler and keyboard modules.
-* **Troubleshoot common issues** using our symptom‑indexed guide in `docs/troubleshooting.md`.
+* **Troubleshoot common issues** using our symptom-indexed guide in `docs/troubleshooting.md`.
 * **Adopt a secure and responsible posture**: use `.env` files, protect tokens from logs, enforce admin allowlists, validate webhook secrets, respect rate limits and avoid abusive automation.
 
 ## Quickstart
@@ -117,16 +117,16 @@ telegram-bot-tutorial/
 This repository teaches **legitimate** bot development.  It does *not* cover or endorse:
 
 - Spam or unsolicited marketing.
-- Terms‑of‑Service evasion.
+- Terms-of-Service evasion.
 - Scraping misuse or credential abuse.
-- Rate‑limit bypass or bot‑to‑bot loops.
+- Rate-limit bypass or bot-to-bot loops.
 - Abusive automation.
 
-Respect Telegram’s policies and your users’ privacy.  When exploring advanced capabilities such as Mini Apps, Web Apps or payments, remember that these features are **future‑work only** in this tutorial.
+Respect Telegram’s policies and your users’ privacy.  When exploring advanced capabilities such as Mini Apps, Web Apps or payments, remember that these features are **future-work only** in this tutorial.
 
 ## Contributing and maintenance
 
-Contributions are welcome.  Before proposing changes, read `REVALIDATION.md` for the version‑checking policy.  Volatile claims (framework versions, pricing, API support) carry a **checked‑date**; contributors must re‑verify them.  A quarterly recheck is recommended, and a complete revalidation is required before any public release.
+Contributions are welcome.  Before proposing changes, read `REVALIDATION.md` for the version-checking policy.  Volatile claims (framework versions, pricing, API support) carry a **checked-date**; contributors must re-verify them.  A quarterly recheck is recommended, and a complete revalidation is required before any public release.
 
 ## License
 

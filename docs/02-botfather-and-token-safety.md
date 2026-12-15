@@ -45,7 +45,7 @@ You created a Telegram bot with BotFather and learned how to store its token sec
 
 ## Common mistakes
 
-- **Committing the token.**  Always double‑check your commits before pushing.  Use `git status` and inspect staged files.
+- **Committing the token.**  Always double-check your commits before pushing.  Use `git status` and inspect staged files.
 - **Pasting the token directly into code.**  Never hardcode secrets in Python files.  Use environment variables instead.
 - **Using the wrong bot.**  If you manage multiple bots, ensure you copied the correct token.
 

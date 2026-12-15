@@ -10,7 +10,7 @@ Many beginners are derailed before they ever write a line of bot code because th
 
 ## Prerequisites
 
-* An internet connection to download Python and `python‑telegram‑bot`.
+* An internet connection to download Python and `python-telegram-bot`.
 * A Telegram account to create a bot via BotFather.
 
 ## Code/files involved
@@ -26,7 +26,7 @@ Many beginners are derailed before they ever write a line of bot code because th
    ```bash
    python3 --version
    ```
-   You should see a supported Python 3 version. For this tutorial, Python 3.13 remains a conservative choice. `python‑telegram‑bot` v22.8 requires Python 3.10+ and its v22.8 changelog records testing on Python 3.14; verify the current project requirements before choosing a newer interpreter.
+   You should see a supported Python 3 version. For this tutorial, Python 3.13 remains a conservative choice. `python-telegram-bot` v22.8 requires Python 3.10+ and its v22.8 changelog records testing on Python 3.14; verify the current project requirements before choosing a newer interpreter.
 2. **Create a project directory**:
    ```bash
    mkdir telegram-bot-tutorial
@@ -68,7 +68,7 @@ You set up a clean Python environment, installed the dependencies and obtained a
 ## Common mistakes
 
 - **Using the system Python.** Always use a virtual environment to avoid clashing with other projects.
-- **Forgetting to activate the venv.** If you see module import errors, double‑check that `(venv)` appears in your shell prompt.
+- **Forgetting to activate the venv.** If you see module import errors, double-check that `(venv)` appears in your shell prompt.
 - **Committing `.env`.** Never commit your `.env` file or real tokens.  The `.gitignore` in the repo excludes it.
 - **Mixing Python versions.** Installing packages with one Python and running with another leads to mysterious errors.
 
