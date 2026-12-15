@@ -69,7 +69,7 @@ The Telegram Bot API defines how your bot communicates with Telegram’s servers
 
 ## What just happened
 
-You wrote a minimal bot using `python‑telegram‑bot`.  You imported `Application` to build the bot, registered a command handler and a message handler, and started long polling.  Long polling repeatedly requests updates from Telegram.  The `telegram.ext` API dispatches incoming updates to the appropriate handler based on filters.
+You wrote a minimal bot using `python-telegram-bot`.  You imported `Application` to build the bot, registered a command handler and a message handler, and started long polling.  Long polling repeatedly requests updates from Telegram.  The `telegram.ext` API dispatches incoming updates to the appropriate handler based on filters.
 
 ## Common mistakes
 
@@ -87,7 +87,7 @@ If the bot does not respond:
 
 ## Where it fits in the lifecycle
 
-This is the first code‑running stage in the lifecycle.  It exercises the left side of the mental model: **User → Telegram update → bot backend → handler → app logic → Bot API call → Telegram → user**.
+This is the first code-running stage in the lifecycle.  It exercises the left side of the mental model: **User → Telegram update → bot backend → handler → app logic → Bot API call → Telegram → user**.
 
 ## Next step
 

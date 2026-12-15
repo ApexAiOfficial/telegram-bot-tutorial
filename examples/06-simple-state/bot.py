@@ -1,9 +1,9 @@
 """
-Example 06 – Simple conversation with in‑memory state
+Example 06 – Simple conversation with in-memory state
 
 This bot uses a ConversationHandler to ask the user for their name and age group.
 Conversation state is stored in memory (context.user_data) and lost when the
-process restarts.  Use this example to practise multi‑step dialogues.
+process restarts.  Use this example to practise multi-step dialogues.
 """
 
 import os

@@ -2,7 +2,7 @@
 
 ## What you will build
 
-In this chapter you will add **stateful behaviour** to your bot.  You will learn how to hold conversational context across multiple messages using the **ConversationHandler** and how to store user data across bot restarts using built‑in **persistence** backends.  You will build two examples: a simple in‑memory conversation and a bot that remembers user preferences using local file persistence.
+In this chapter you will add **stateful behaviour** to your bot.  You will learn how to hold conversational context across multiple messages using the **ConversationHandler** and how to store user data across bot restarts using built-in **persistence** backends.  You will build two examples: a simple in-memory conversation and a bot that remembers user preferences using local file persistence.
 
 ## Why this concept exists
 
@@ -15,8 +15,8 @@ Most real bots need to remember things: which step of a conversation the user is
 
 ## Code/files involved
 
-* `examples/06-simple-state/bot.py` – demonstrates a two‑step conversation using `ConversationHandler`.
-* `examples/07-persistence/bot.py` – demonstrates saving and loading data using PTB’s `PicklePersistence` (file‑based) or `DictPersistence`.
+* `examples/06-simple-state/bot.py` – demonstrates a two-step conversation using `ConversationHandler`.
+* `examples/07-persistence/bot.py` – demonstrates saving and loading data using PTB’s `PicklePersistence` (file-based) or `DictPersistence`.
 
 ## Building a simple conversation
 
@@ -25,7 +25,7 @@ Most real bots need to remember things: which step of a conversation the user is
    mkdir -p examples/06-simple-state
    cd examples/06-simple-state
    ```
-2. **Write `bot.py`** for a multi‑step conversation:
+2. **Write `bot.py`** for a multi-step conversation:
    ```python
    import os
    from dotenv import load_dotenv
@@ -167,7 +167,7 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
 
 ## What just happened
 
-You used `ConversationHandler` to manage multi‑step interactions and `PicklePersistence` to persist user data between sessions.  PTB also supports `DictPersistence` (in‑memory only) and `SQLitePersistence` (requires installing `aiosqlite`), which you can explore in the future.
+You used `ConversationHandler` to manage multi-step interactions and `PicklePersistence` to persist user data between sessions.  PTB also supports `DictPersistence` (in-memory only) and `SQLitePersistence` (requires installing `aiosqlite`), which you can explore in the future.
 
 ## Common mistakes
 

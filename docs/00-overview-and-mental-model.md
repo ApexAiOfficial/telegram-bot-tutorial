@@ -2,11 +2,11 @@
 
 ## What you will build
 
-This course will guide you through building a fully functional Telegram bot using Python and the `python‑telegram‑bot` framework.  You will start by creating an echo bot and gradually add commands, inline keyboards, callback queries, conversation state, persistence, admin commands, logging and deployment via webhooks.  By the end you will understand not just **how** to write the code, but **why** the Bot API behaves the way it does and how the backend fits together.
+This course will guide you through building a fully functional Telegram bot using Python and the `python-telegram-bot` framework.  You will start by creating an echo bot and gradually add commands, inline keyboards, callback queries, conversation state, persistence, admin commands, logging and deployment via webhooks.  By the end you will understand not just **how** to write the code, but **why** the Bot API behaves the way it does and how the backend fits together.
 
 ## Why this concept exists
 
-Telegram’s official documentation explains the API surface but assumes you already understand backend concepts such as long polling, webhooks, state management and deployment.  Beginners often struggle with the practical questions: *Where does my code run?* *How do updates get to my bot?* *Why is my bot not responding?*  This tutorial fills that gap by providing a coherent mental model and step‑by‑step build path.
+Telegram’s official documentation explains the API surface but assumes you already understand backend concepts such as long polling, webhooks, state management and deployment.  Beginners often struggle with the practical questions: *Where does my code run?* *How do updates get to my bot?* *Why is my bot not responding?*  This tutorial fills that gap by providing a coherent mental model and step-by-step build path.
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ There is nothing to run for this chapter.  Instead, read through the mental mode
 
 ## Verify it
 
-After reading this chapter, you should be able to explain the high‑level flow of a Telegram bot: how a user’s message becomes an update, how that update reaches your backend, how your code decides which handler to call and how the reply is sent back through the Bot API.
+After reading this chapter, you should be able to explain the high-level flow of a Telegram bot: how a user’s message becomes an update, how that update reaches your backend, how your code decides which handler to call and how the reply is sent back through the Bot API.
 
 ## What just happened
 
@@ -50,7 +50,7 @@ Continue to [01 – Absolute Zero Setup](01-absolute-zero-setup.md) to prepare
 
 ## Mental model diagram
 
-Below is the high‑level lifecycle of a Telegram bot.  The diagram is stored separately as a Mermaid file (`docs/diagrams/update-lifecycle.mmd`) and rendered by GitHub when viewed online.
+Below is the high-level lifecycle of a Telegram bot.  The diagram is stored separately as a Mermaid file (`docs/diagrams/update-lifecycle.mmd`) and rendered by GitHub when viewed online.
 
 ```mermaid
 %% File: docs/diagrams/update-lifecycle.mmd

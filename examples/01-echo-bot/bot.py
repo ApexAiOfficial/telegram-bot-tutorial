@@ -1,7 +1,7 @@
 """
 Example 01 – Echo bot
 
-This script implements a minimal echo bot using python‑telegram‑bot.  It listens for the
+This script implements a minimal echo bot using python-telegram-bot.  It listens for the
 /start command and echoes any subsequent text messages.  Use this example to verify
 your environment and token configuration.  Run it with:
 

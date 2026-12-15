@@ -6,7 +6,7 @@ This bot extends the simple echo bot with additional commands:
   * /help – show a list of commands
   * /caps <text> – convert text to uppercase
 
-Non‑command messages are still echoed.  Use this example to practise
+Non-command messages are still echoed.  Use this example to practise
 registering multiple handlers and using context arguments.
 """
 

@@ -4,7 +4,7 @@ This example introduces **conversation state** using a `ConversationHandler`.  T
 
 ## Files
 
-* `bot.py` – implements a two‑step conversation with `/start` and `/cancel` commands.
+* `bot.py` – implements a two-step conversation with `/start` and `/cancel` commands.
 
 ## Running the example
 
@@ -17,8 +17,8 @@ This example introduces **conversation state** using a `ConversationHandler`.  T
 
 ## What changed since the previous examples
 
-* Added `ConversationHandler` to manage multi‑step interactions.
-* Introduced `context.user_data` to store user‑specific information (name) across steps.
+* Added `ConversationHandler` to manage multi-step interactions.
+* Introduced `context.user_data` to store user-specific information (name) across steps.
 * Used `ReplyKeyboardMarkup` to provide quick reply options for the age question.
 
 ## Common mistakes

@@ -19,7 +19,7 @@ This guide shows how to deploy your bot using the **Render** platform.  Render i
    ```bash
    pip install -r requirements.txt
    ```
-7. In **Start Command**, specify how to run your webhook server.  For example, if your bot uses `examples/11-webhook-deploy/bot.py` with PTB’s built‑in webhook server, enter:
+7. In **Start Command**, specify how to run your webhook server.  For example, if your bot uses `examples/11-webhook-deploy/bot.py` with PTB’s built-in webhook server, enter:
    ```bash
    python examples/11-webhook-deploy/bot.py
    ```
@@ -33,7 +33,7 @@ Set the following environment variables under the **Environment** section:
 | Variable | Value | Notes |
 |---|---|---|
 | `BOT_TOKEN` | Your bot token from BotFather | Mandatory |
-| `ADMIN_IDS` | Comma‑separated list of Telegram user IDs | Optional |
+| `ADMIN_IDS` | Comma-separated list of Telegram user IDs | Optional |
 | `WEBHOOK_URL` | `https://<your-service-name>.onrender.com/webhook` | Must match your service’s domain and route |
 | `PORT` | Automatically provided by Render (do **not** set) | PTB will pick up `PORT` if needed |
 | `WEBHOOK_SECRET` | A 16-256 character random value using letters, digits, `_`, or `-` (required for this public webhook path) | Required so Telegram webhook requests are authenticated with the secret-token header |
@@ -68,16 +68,16 @@ Render expects your service to respond to an HTTP GET on the root path (`/`) or 
 
 ## Limitations of the free tier
 
-The free tier spins down after 15 minutes of inactivity.  When spun down, incoming webhook requests will fail, and your bot will not receive updates.  The local filesystem is also wiped on redeploy or spin‑down.  Use the free tier only for testing and demos; upgrade to the Starter plan for reliability.
+The free tier spins down after 15 minutes of inactivity.  When spun down, incoming webhook requests will fail, and your bot will not receive updates.  The local filesystem is also wiped on redeploy or spin-down.  Use the free tier only for testing and demos; upgrade to the Starter plan for reliability.
 
 ## Troubleshooting
 
 * **Bot doesn’t respond**: Check the webhook status using `getWebhookInfo`.  Ensure the URL is correct and uses `https://`.
 * **502/504 errors**: Your bot may be listening on the wrong port.  Ensure your code reads the `PORT` environment variable or uses PTB’s `run_webhook` which defaults to `PORT`.
 * **Webhook fails with timeout**: The bot must respond quickly (<5 seconds).  Long tasks should be offloaded to background jobs.
-* **Secret token mismatch**: If you set a `WEBHOOK_SECRET`, verify that your code checks the `X‑Telegram‑Bot‑Api‑Secret-Token` header.
+* **Secret token mismatch**: If you set a `WEBHOOK_SECRET`, verify that your code checks the `X-Telegram-Bot-Api-Secret-Token` header.
 
-For additional assistance, consult Render’s [official documentation](https://docs.render.com/) and the `python‑telegram‑bot` [Deployment guide](https://docs.python-telegram-bot.org/en/stable/deployment.html).
+For additional assistance, consult Render’s [official documentation](https://docs.render.com/) and the `python-telegram-bot` [Deployment guide](https://docs.python-telegram-bot.org/en/stable/deployment.html).
 
 
 ## Health checks

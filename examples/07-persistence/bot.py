@@ -1,7 +1,7 @@
 """
 Example 07 – Persistence
 
-This bot remembers a user’s favourite colour using python‑telegram‑bot’s
+This bot remembers a user’s favourite colour using python-telegram-bot’s
 `PicklePersistence`.  Data is stored in a pickle file (bot_data.pkl) on disk.
 After the bot restarts, the favourite colour is remembered.
 """

@@ -16,7 +16,7 @@ To share your bot with the world you must run it on a publicly accessible server
 ## Concepts/files involved
 
 * `requirements.txt` – lists dependencies for the bot.  Hosting providers use this to install packages.
-* `Dockerfile` (in later examples) – describes containerised deployment.  Only required if you choose Docker‑based hosting.
+* `Dockerfile` (in later examples) – describes containerised deployment.  Only required if you choose Docker-based hosting.
 * Environment variables – used for `BOT_TOKEN`, `WEBHOOK_URL`, `ADMIN_IDS`, etc.
 * `deployment/` guides – detailed instructions for each hosting platform.
 
@@ -43,12 +43,12 @@ Follow these steps before deploying to any platform:
 
 ## Deployment guide overview
 
-Each file in the `deployment/` directory provides platform‑specific instructions.  They include:
+Each file in the `deployment/` directory provides platform-specific instructions.  They include:
 
 - Required environment variables and where to set them.
-- Step‑by‑step UI/CLI instructions to create and configure the service.
+- Step-by-step UI/CLI instructions to create and configure the service.
 - How to set the webhook using PTB or the Bot API directly.
-- Notes on free vs. paid tiers and limitations (e.g. spin‑down on free plans, persistent storage, container size).
+- Notes on free vs. paid tiers and limitations (e.g. spin-down on free plans, persistent storage, container size).
 - Troubleshooting tips for common deployment issues.
 
 See [deployment/render.md](../deployment/render.md) for the canonical deployment path.
@@ -59,7 +59,7 @@ You reviewed the hosting landscape and learned what to do before deploying.  You
 
 ## Common mistakes
 
-- **Using free/demo hosting for always-on service**: spin‑down and loss of data make demo tiers unreliable.
+- **Using free/demo hosting for always-on service**: spin-down and loss of data make demo tiers unreliable.
 - **Forgetting to set `WEBHOOK_URL`**: without the correct external URL your bot will not receive updates.
 - **Not enabling TLS**: webhooks require HTTPS.  Ensure your platform provides a certificate or you supply one.
 - **Hardcoding ports**: many platforms expect you to listen on the port provided by the environment (e.g. `PORT` environment variable).
