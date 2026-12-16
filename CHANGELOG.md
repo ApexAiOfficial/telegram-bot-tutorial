@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.  Dates are 
 
 ### Fixed
 
+- Examples 09 and 11 no longer write the bot token to the logs. With the root logger at `INFO`, `httpx` logged every Bot API request URL, and those URLs contain the token; both examples now set the `httpx` logger to `WARNING`, as the python-telegram-bot examples do.
 - The webhook header name `X-Telegram-Bot-Api-Secret-Token` (and words such as `python-dotenv`) used non-breaking hyphens (U+2011), so text copied from the docs did not match; every file now uses plain ASCII hyphens.
 - Polling while a webhook is set gives a conflict error, not duplicate updates (chapter 4, troubleshooting).
 - In groups, a bot in privacy mode still receives commands addressed to it; privacy mode is a bot setting (BotFather `/setprivacy`), not a client setting (chapter 6).
