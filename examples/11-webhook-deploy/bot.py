@@ -10,6 +10,9 @@ from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+# httpx logs every request URL at INFO, and Bot API URLs contain the bot token.
+# Keep it at WARNING so the token never ends up in your logs.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")

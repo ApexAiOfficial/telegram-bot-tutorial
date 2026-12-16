@@ -18,6 +18,7 @@ This example introduces **logging** and a custom error handler.  Logging is esse
 ## What changed since the previous examples
 
 * Configured logging using `logging.basicConfig()` with a standard format.
+* Set the `httpx` logger to `WARNING`. At `INFO` it logs every Bot API request URL, and those URLs contain your bot token.
 * Added a `/error` command that raises an exception.
 * Added an `error_handler` function registered via `application.add_error_handler()`.  It logs the error and replies to the user with a generic message.
 
