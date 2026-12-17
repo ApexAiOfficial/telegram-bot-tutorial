@@ -1,6 +1,6 @@
 # Comparisons Reference
 
-Checked-date context: **2026-08-15**. Revalidate every framework, hosting, and storage decision before publication or major release. This file is a decision aid, not a replacement for the staged tutorial.
+Checked-date context: the framework rows and the Render, Railway and DigitalOcean rows were rechecked on **2026-12-17**; the other rows were last checked on **2026-08-15**. Revalidate every framework, hosting, and storage decision before publication or major release. This file is a decision aid, not a replacement for the staged tutorial.
 
 ## Framework Comparison Matrix
 
@@ -9,10 +9,10 @@ v1 recommendation: use **Python + python-telegram-bot v22.8** because it best fi
 | Framework | Language | Current status / support posture | Beginner fit | Async exposure | Documentation quality | Example quality | Deployment fit | v1 recommendation | Notes / revalidation need |
 |---|---|---|---|---|---|---|---|---|---|
 | **python-telegram-bot** | Python | v22.8 docs state native Telegram Bot API 10.0 support. | Strong | Moderate; modern PTB uses async handlers but hides much complexity. | Strong | Strong | Strong for polling and webhook deployments. | **Primary v1 stack.** | Recheck Bot API support before release; Telegram Bot API 10.5 (released 2026-11-22; checked 2026-12-15) outpaces v22.8's native Bot API 10.0 support; use only PTB surfaces actually provided by 22.8. |
-| **aiogram** | Python | 3.30.0 docs indicate Bot API 10.2 support. | Moderate | High; explicit async-first framework. | Strong | Good | Strong for advanced async bots. | Comparison only. | Good future upgrade path for advanced users, but too async-heavy for the first beginner tutorial lane. |
+| **aiogram** | Python | 3.34.0 (2026-11-22) supports Bot API 10.5. | Moderate | High; explicit async-first framework. | Strong | Good | Strong for advanced async bots. | Comparison only. | Good future upgrade path for advanced users, but too async-heavy for the first beginner tutorial lane. |
 | **pyTelegramBotAPI** | Python | Popular Python option; status should be revalidated before recommending. | Moderate | Lower to moderate depending on usage style. | Moderate | Moderate | Works for simple bots; deployment guidance varies by project style. | Not selected for v1. | Recheck release activity, Bot API support, and docs freshness before adding examples. |
-| **grammY** | TypeScript / JavaScript | Docs indicate Bot API 10.2 support. | Strong for JS/TS learners; not Python-first. | Moderate; async promises are standard in JS/TS. | Strong | Strong | Strong for Node deployments and serverless/webhook patterns. | Comparison only. | Excellent non-Python path, but outside this repository's Python v1 scope. |
-| **Telegraf** | TypeScript / JavaScript | Docs/release posture appears stale relative to Bot API 10.2 and must be revalidated. | Moderate | Moderate; JS async/promise model. | Moderate | Moderate | Common for Node bots, but check current maintenance and Bot API coverage. | Not selected for v1. | Revalidate release cadence, Bot API coverage, and issue health before recommending. |
+| **grammY** | TypeScript / JavaScript | Docs indicate Bot API 10.5 support. | Strong for JS/TS learners; not Python-first. | Moderate; async promises are standard in JS/TS. | Strong | Strong | Strong for Node deployments and serverless/webhook patterns. | Comparison only. | Excellent non-Python path, but outside this repository's Python v1 scope. |
+| **Telegraf** | TypeScript / JavaScript | Docs/release posture appears stale relative to Bot API 10.5 (last npm release 4.16.3, 2024-02-29) and must be revalidated. | Moderate | Moderate; JS async/promise model. | Moderate | Moderate | Common for Node bots, but check current maintenance and Bot API coverage. | Not selected for v1. | Revalidate release cadence, Bot API coverage, and issue health before recommending. |
 
 ## Hosting Comparison Matrix
 

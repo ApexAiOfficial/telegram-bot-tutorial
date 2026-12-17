@@ -26,17 +26,14 @@ Every Telegram bot is identified by a token issued by BotFather.  Anyone who obt
    * Choose a **display name** – this can include spaces.
    * Choose a **username** – must end in `bot` and be unique.  Telegram will confirm availability.
 3. **Copy the token.**  After the bot is created, BotFather displays a bot token.  Copy it into `.env` without pasting it into any source file.  This repository intentionally avoids showing realistic token-shaped examples.
-4. **Store the token in `.env`.**  In your project directory:
-   ```bash
-   echo "BOT_TOKEN=<paste-your-token-here>" >> .env
-   ```
+4. **Store the token in `.env`.**  Open `.env` (copied from `.env.example` in stage 01) in a text editor and put the token after `BOT_TOKEN=`.  Don't add it with `echo ... >> .env`: the token would end up in your shell history.
    Make sure there are no extra spaces.  If you have admin commands later, you can also add `ADMIN_IDS` to this file.
 5. **Rotate the token if leaked.**  If you ever expose your token (e.g. committing it to GitHub), go back to BotFather and use `/revoke` to generate a new one.  Update your `.env` accordingly.
 
 ## Verify it
 
 * Your `.env` file contains a line beginning with `BOT_TOKEN=` followed by a token.
-* Running `print(os.getenv('BOT_TOKEN'))` in a Python REPL within the venv returns your token.
+* Inside the venv, `python -c "import os; from dotenv import load_dotenv; load_dotenv(); print(':' in os.getenv('BOT_TOKEN', ''))"` prints `True`.  A real token always has a colon in it and the placeholder doesn't, so this checks the token is in place without printing it.
 * `.env` is not listed when running `git status` because `.gitignore` excludes it.
 
 ## What just happened

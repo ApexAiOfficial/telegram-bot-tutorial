@@ -2,7 +2,7 @@
 
 ## What you will build
 
-In this stage you will prepare your development environment from scratch.  You will install Python 3.13, create a project folder with a virtual environment, install the required packages, configure a `.env` file and obtain a bot token from BotFather.  At the end of this stage you will be ready to run your first bot.
+In this stage you will prepare your development environment from scratch.  You will install Python 3.13, get the tutorial files, create a virtual environment, install the required packages, configure a `.env` file and obtain a bot token from BotFather.  At the end of this stage you will be ready to run your first bot.
 
 ## Why this concept exists
 
@@ -11,6 +11,7 @@ Many beginners are derailed before they ever write a line of bot code because th
 ## Prerequisites
 
 * An internet connection to download Python and `python-telegram-bot`.
+* Git, to clone this repository (or download it as a ZIP instead).
 * A Telegram account to create a bot via BotFather.
 
 ## Code/files involved
@@ -27,16 +28,18 @@ Many beginners are derailed before they ever write a line of bot code because th
    python3 --version
    ```
    You should see a supported Python 3 version. For this tutorial, Python 3.13 remains a conservative choice. `python-telegram-bot` v22.8 requires Python 3.10+ and its v22.8 changelog records testing on Python 3.14; verify the current project requirements before choosing a newer interpreter.
-2. **Create a project directory**:
+2. **Get the tutorial files.**  `requirements.txt`, `.env.example` and the examples all live in this repository, so clone it instead of starting from an empty folder:
    ```bash
-   mkdir telegram-bot-tutorial
+   git clone https://github.com/ApexAiOfficial/telegram-bot-tutorial.git
    cd telegram-bot-tutorial
    ```
+   No Git? On the repository's GitHub page choose **Code** → **Download ZIP**, unpack it and open a terminal in the unpacked folder.
 3. **Create a virtual environment**:
    ```bash
    python3 -m venv venv
    source venv/bin/activate
    ```
+   On Windows (PowerShell), run `py -m venv venv` and then `venv\Scripts\Activate.ps1` instead. If PowerShell refuses to run the script, allow local scripts for your user once with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
    You should now see `(venv)` at the start of your shell prompt.
 4. **Install dependencies**:
    ```bash

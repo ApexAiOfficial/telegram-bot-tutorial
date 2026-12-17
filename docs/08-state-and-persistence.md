@@ -167,13 +167,13 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
 
 ## What just happened
 
-You used `ConversationHandler` to manage multi-step interactions and `PicklePersistence` to persist user data between sessions.  PTB also supports `DictPersistence` (in-memory only) and `SQLitePersistence` (requires installing `aiosqlite`), which you can explore in the future.
+You used `ConversationHandler` to manage multi-step interactions and `PicklePersistence` to persist user data between sessions.  PTB also ships `DictPersistence` (in-memory only), and you can subclass `BasePersistence` to store data your own way; saving to SQLite like that makes a good exercise for later.
 
 ## Common mistakes
 
 - **Not returning the next state** from handler functions.  Each handler must return an integer key corresponding to the next state or `ConversationHandler.END`.
 - **Forgetting to assign persistence** when building the application.  Without `persistence=...` the user data will not be saved.
-- **Storing large or sensitive objects** in `PicklePersistence`.  Use caution with pickled data and consider database storage for production.
+- **Storing large or sensitive objects** in `PicklePersistence`.  Use caution with pickled data and consider database storage for production.  Only load pickle files your own bot wrote: unpickling a file from anyone else can run arbitrary code.
 
 ## Troubleshooting links
 

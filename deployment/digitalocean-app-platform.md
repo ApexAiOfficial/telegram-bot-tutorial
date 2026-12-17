@@ -27,7 +27,7 @@ DigitalOcean documents `*.ondigitalocean.app` as the App Platform starter-domain
 
 PTB's `run_webhook()` receives `WEBHOOK_URL` and `WEBHOOK_SECRET` and can register the webhook during startup. Verify with Telegram `getWebhookInfo` after deployment.
 
-## Pricing note (checked 2026-08-15)
+## Pricing note (checked 2026-12-17)
 
 DigitalOcean currently provides a free App Platform tier for apps composed only of static-site components. Web services/workers/jobs use paid compute. Recheck [App Platform pricing](https://docs.digitalocean.com/products/app-platform/details/pricing/) before deployment.
 

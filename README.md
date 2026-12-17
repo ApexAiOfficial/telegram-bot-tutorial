@@ -33,6 +33,7 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
    python3 -m venv venv
    source venv/bin/activate
    ```
+   On Windows (PowerShell), run `py -m venv venv` and then `venv\Scripts\Activate.ps1` instead. If PowerShell refuses to run the script, allow local scripts for your user once with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
 4. **Install dependencies**:
    ```bash
    pip install -r requirements.txt

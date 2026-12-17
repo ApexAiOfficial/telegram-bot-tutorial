@@ -24,7 +24,7 @@ To share your bot with the world you must run it on a publicly accessible server
 
 The research behind this tutorial recommends the following priorities:
 
-1. **Render (paid tier)** – recommended canonical choice.  It offers persistent servers, managed TLS, custom domains, health checks, and straightforward webhook configuration.  The free plan is suitable only for demos because services spin down after inactivity and the local filesystem is lost on restart.
+1. **Render (paid tier)** – recommended canonical choice.  It offers persistent servers, managed TLS, custom domains, health checks, and straightforward webhook configuration.  The free plan is suitable only for demos because a free service spins down after 15 minutes without traffic and takes about a minute to wake up.  On every Render plan the local filesystem is lost on a restart or redeploy unless you attach a persistent disk (paid services only).
 2. **Railway** – good alternative if you prefer a different UI or pricing structure.  It supports web services, background/worker processes, managed public domains, and both polling/webhook architectures depending on service type.
 3. **DigitalOcean App Platform** – another viable option with similar features.  Pricing may be higher and free credits expire.
 4. **VPS (e.g. Hetzner Cloud)** – offers full control with a virtual server.  Suitable for advanced users comfortable managing Linux, firewalls, TLS certificates, and reverse proxies like Nginx.

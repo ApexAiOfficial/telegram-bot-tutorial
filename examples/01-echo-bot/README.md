@@ -4,7 +4,6 @@ This example demonstrates the simplest possible Telegram bot.  It listens for th
 
 ## Files
 
-* `bot.py` – the bot source code.  See the docstring for details.
 * `bot.py` – the bot source code.  Copy the repository-root `.env.example` into this folder or provide `BOT_TOKEN` via your shell environment.
 
 ## Running the example
