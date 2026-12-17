@@ -52,7 +52,7 @@ When running a webhook you can set a **secret token** so that Telegram includes 
 
 ### 5. Handle sensitive data carefully
 
-Avoid logging or printing the full update payload.  If you need debugging information, log only the update type and message text, not personal details.  When storing user data, ensure it is encrypted or stored securely; do not persist tokens or sensitive credentials.
+Avoid logging or printing the full update payload.  If you need debugging information, log only the update type and IDs (such as `update_id` and the chat ID), not message text or other personal details.  When storing user data, ensure it is encrypted or stored securely; do not persist tokens or sensitive credentials.
 
 ## What just happened
 

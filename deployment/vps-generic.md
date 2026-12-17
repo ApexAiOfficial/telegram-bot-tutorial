@@ -35,8 +35,8 @@ Create a `.env` file on the server and set your `BOT_TOKEN`, `ADMIN_IDS`, `WEBHO
 ## Step 3 – Create a virtual environment and install packages
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -100,17 +100,17 @@ Use Nginx to handle TLS termination and proxy requests to your bot process:
 
 This configuration forwards `/webhook` requests to your bot listening on port 8443 and returns `200 OK` for other paths (health check).
 
-## Step 6 – Set the webhook
+## Step 6 – Check the webhook
 
-From your local machine or the server, call:
+The bot registers its own webhook when it starts: `run_webhook()` sends `WEBHOOK_URL` and `WEBHOOK_SECRET` to Telegram, so there is no need to call `setWebhook` by hand (and a hand-typed `curl` with the token in the URL ends up in your shell history).  To check the webhook without typing the token on the command line:
 
 ```bash
-curl -X POST "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/setWebhook" \
-     -d "url=https://yourdomain.com/webhook" \
-     -d "secret_token=<WEBHOOK_SECRET>"
+read -rs BOT_TOKEN   # paste the token and press Enter; it is not shown or saved in history
+curl -s "https://api.telegram.org/bot${BOT_TOKEN}/getWebhookInfo"
+unset BOT_TOKEN
 ```
 
-Telegram will send updates to your server.  Ensure that port 443 is open in your firewall (e.g. UFW).
+The `url` field should show `https://yourdomain.com/webhook`, and `last_error_message` should be absent.  Telegram will send updates to your server.  Ensure that port 443 is open in your firewall (e.g. UFW).
 
 ## Maintenance and monitoring
 

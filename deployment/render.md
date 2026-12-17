@@ -1,6 +1,6 @@
 # Deployment on Render (canonical)
 
-This guide shows how to deploy your bot using the **Render** platform.  Render is the canonical hosting solution for this tutorial because it offers persistent services, managed TLS, custom domains, health checks, and simple configuration.  **Use the paid Starter tier** for production bots; the free tier is suitable only for demonstrations because services spin down after 15 minutes of inactivity and lose any local state.
+This guide shows how to deploy your bot using the **Render** platform.  Render is the canonical hosting solution for this tutorial because it offers persistent services, managed TLS, custom domains, health checks, and simple configuration.  **Use the paid Starter tier** for production bots; the free tier is suitable only for demonstrations because a free service spins down after 15 minutes without traffic and takes about a minute to wake up again.
 
 ## Prerequisites
 
@@ -35,30 +35,22 @@ Set the following environment variables under the **Environment** section:
 | `BOT_TOKEN` | Your bot token from BotFather | Mandatory |
 | `ADMIN_IDS` | Comma-separated list of Telegram user IDs | Optional |
 | `WEBHOOK_URL` | `https://<your-service-name>.onrender.com/webhook` | Must match your service’s domain and route |
-| `PORT` | Automatically provided by Render (do **not** set) | PTB will pick up `PORT` if needed |
+| `PORT` | Automatically provided by Render (do **not** set) | The webhook example reads `PORT` and passes it to `run_webhook` |
 | `WEBHOOK_SECRET` | A 16-256 character random value using letters, digits, `_`, or `-` (required for this public webhook path) | Required so Telegram webhook requests are authenticated with the secret-token header |
 
-Render automatically injects `PORT` into the environment.  Your code should read it and listen on that port when using custom servers.
+Render automatically injects `PORT` into the environment.  Your code must read it and listen on that port; the webhook example already does (`port=int(os.getenv("PORT", "8443"))`).
 
-## Step 3 – Configure the webhook
+## Step 3 – Let the bot register its webhook
 
-After your service is built and running, you need to set the webhook with Telegram.  You can do this in your code (recommended) or manually using `curl`:
+You don’t need to call `setWebhook` yourself.  When `examples/11-webhook-deploy/bot.py` starts, PTB’s `run_webhook()` registers `WEBHOOK_URL` and `WEBHOOK_SECRET` with Telegram for you; the example passes `listen`, `port`, `url_path`, `webhook_url` and `secret_token`.  See [`Application.run_webhook`](https://docs.python-telegram-bot.org/en/v22.8/telegram.ext.application.html#telegram.ext.Application.run_webhook) for the details.
 
-```bash
-curl -X POST "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/setWebhook" \
-     -d "url=https://<your-service-name>.onrender.com/webhook" \
-     -d "secret_token=<WEBHOOK_SECRET>"
-```
-
-If your bot uses PTB’s `run_webhook()` method, specify the `listen` address, `port`, `url_path`, and `webhook_url`.  Example code is provided in `examples/11-webhook-deploy/bot.py`.
+Skip the manual `curl https://api.telegram.org/bot<token>/setWebhook` route you may see elsewhere: a token typed into a command ends up in your shell history.
 
 ## Step 4 – Health checks
 
-Render expects your service to respond to an HTTP GET on the root path (`/`) or the path you specify in the Health Check settings.  Verify this behaviour during smoke testing.  To satisfy this, you can:
+Render’s default health check is a TCP probe: it checks that something is listening on your service’s port.  Keep that default for this example.  PTB’s webhook server only answers Telegram’s POST requests on the webhook path, so it has no route that returns `200 OK` to an HTTP health check; leave the **Health Check Path** empty.
 
-- Add a route in your framework (e.g. `aiohttp` or `Flask`) that returns `200 OK`.
-- Implement and verify an explicit `/health` or `/` endpoint if your chosen web stack supports it.
-- Configure Render’s **Health Check Path** to the endpoint you have actually implemented and smoke-tested.
+If you later put the bot behind your own web framework with a tested `GET /health` route that returns `200 OK`, you can switch Render to an HTTP health check on that path.
 
 ## Step 5 – Deploy and verify
 
@@ -68,18 +60,15 @@ Render expects your service to respond to an HTTP GET on the root path (`/`) or 
 
 ## Limitations of the free tier
 
-The free tier spins down after 15 minutes of inactivity.  When spun down, incoming webhook requests will fail, and your bot will not receive updates.  The local filesystem is also wiped on redeploy or spin-down.  Use the free tier only for testing and demos; upgrade to the Starter plan for reliability.
+A free web service spins down after 15 minutes without inbound traffic.  The next request, such as Telegram delivering an update to your webhook, wakes it up again, which takes about a minute, so the first reply after a quiet spell is slow.  Telegram repeats a webhook request that fails, but it gives up after a number of attempts, so don’t rely on the free tier for a bot people use.
+
+Files are a separate problem, and not only on the free tier: every Render service has an ephemeral filesystem, so anything written to local disk (such as the pickle files from examples 07 and 12) is lost when the service redeploys, restarts or spins down.  Paid services can keep files on an attached persistent disk; free services can’t.  Use the free tier for testing and demos, and a paid instance for a bot people rely on.
 
 ## Troubleshooting
 
 * **Bot doesn’t respond**: Check the webhook status using `getWebhookInfo`.  Ensure the URL is correct and uses `https://`.
-* **502/504 errors**: Your bot may be listening on the wrong port.  Ensure your code reads the `PORT` environment variable or uses PTB’s `run_webhook` which defaults to `PORT`.
+* **502/504 errors**: Your bot may be listening on the wrong port.  Make sure your code listens on the `PORT` Render injects.  PTB’s `run_webhook` defaults to port 80, so pass the port in, as the example does.
 * **Webhook fails with timeout**: The bot must respond quickly (<5 seconds).  Long tasks should be offloaded to background jobs.
 * **Secret token mismatch**: If you set a `WEBHOOK_SECRET`, verify that your code checks the `X-Telegram-Bot-Api-Secret-Token` header.
 
-For additional assistance, consult Render’s [official documentation](https://docs.render.com/) and the `python-telegram-bot` [Deployment guide](https://docs.python-telegram-bot.org/en/stable/deployment.html).
-
-
-## Health checks
-
-Do not assume arbitrary paths return HTTP 200. Configure Render's health check only to a route you have implemented and verified during smoke testing. If the selected web stack supports it, implement a minimal `/health` or `/` endpoint; otherwise use a verified route and document the expected response.
+For additional assistance, consult Render’s [official documentation](https://docs.render.com/) and PTB’s [`Application.run_webhook` reference](https://docs.python-telegram-bot.org/en/v22.8/telegram.ext.application.html#telegram.ext.Application.run_webhook).

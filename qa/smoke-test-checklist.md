@@ -5,8 +5,8 @@ This checklist verifies each example from a predictable working directory.  Unle
 ## Common setup
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python3 -m venv venv
+source venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 cp .env.example .env

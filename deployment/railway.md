@@ -26,7 +26,7 @@ Do **not** hard-code `PORT`. Railway injects the `PORT` environment variable, an
 
 After Railway generates the public domain, set `WEBHOOK_URL` to that HTTPS domain plus `/webhook` and redeploy. PTB's `run_webhook()` registers the webhook using that URL and `WEBHOOK_SECRET`.
 
-## Pricing note (checked 2026-08-15)
+## Pricing note (checked 2026-12-17)
 
 Railway currently documents a recurring **Free** plan after the trial, with limited monthly credit. Treat it as experimentation capacity rather than an always-on reliability guarantee; verify current plan limits before relying on it. See [Railway plans](https://docs.railway.com/pricing/plans).
 
