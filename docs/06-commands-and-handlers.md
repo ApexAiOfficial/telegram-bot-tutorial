@@ -20,11 +20,12 @@ Handlers are the core abstraction in **python-telegram-bot**.  A handler tells t
 
 ## Implement commands and handlers
 
-1. **Create the example folder** if it doesn’t exist:
+1. **Stop the last bot** with Ctrl+C (two copies with the same token block each other), then go to this example’s folder.  The folder and a finished `bot.py` are already in the repository, so you can also just read and run that file:
    ```bash
-   mkdir -p examples/02-commands
+   cd ../..
    cd examples/02-commands
    ```
+   `cd ../..` takes you from the previous example back to the repository folder.  Skip it if you are there already.
 2. **Write `bot.py`** with the following content:
    ```python
    import os

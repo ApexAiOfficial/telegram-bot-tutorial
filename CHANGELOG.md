@@ -6,6 +6,14 @@ All notable changes to this project will be documented in this file.  Dates are 
 
 ### Fixed
 
+- Chapter 7: both scripts stopped at once with `This event loop is already running`, because `run_polling()` was called inside `asyncio.run()`. They now use a plain `main()`, as the files in `examples/` already did.
+- Chapters 6 to 8: every step says to stop the last bot and starts from the right folder. Before, `mkdir -p` and `cd` made a second set of folders inside the previous example.
+- Chapter 4: updates are handled one at a time by default, and the first matching handler wins. The text said the opposite, and named `Application.run_async`, which does not exist.
+- Chapter 3: the bot prints nothing while it runs; and what really happens without `~filters.COMMAND`.
+- Example 11: the token and the webhook secret go into `.env`, not into shell commands, and the secret is generated instead of copied from the page.
+- New `.dockerignore`, so that `.env` and saved user data are not sent to the Docker builder.
+- VPS guide: Git is installed, Nginx is set up before the certificate is requested, a complete systemd service is included, and the webhook check no longer puts the token on a command line.
+- Render: the new plan name, and Python 3.14 as Render's default for new services. Fly.io: its free plan is a small monthly credit, not a free server. Rate limits: wait as long as `retry_after` says.
 - Examples 09 and 11 no longer write the bot token to the logs. With the root logger at `INFO`, `httpx` logged every Bot API request URL, and those URLs contain the token; both examples now set the `httpx` logger to `WARNING`, as the python-telegram-bot examples do.
 - The webhook header name `X-Telegram-Bot-Api-Secret-Token` (and words such as `python-dotenv`) used non-breaking hyphens (U+2011), so text copied from the docs did not match; every file now uses plain ASCII hyphens.
 - Polling while a webhook is set gives a conflict error, not duplicate updates (chapter 4, troubleshooting).

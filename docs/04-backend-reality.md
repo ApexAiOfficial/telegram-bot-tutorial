@@ -30,11 +30,11 @@ You will inspect the code from the previous stage to see where these components 
    ```
    This builder creates an `Application` instance.  Internally it sets up an **event loop** using Python’s `asyncio` library.  All handlers run on this loop.
 2. Each call to `application.add_handler(...)` registers a **handler**.  A handler is a function that will be called when a certain type of update arrives (e.g. a command or a text message).
-3. Finally `application.run_polling()` starts the loop.  For each new update, the dispatcher looks at its list of handlers, finds the first one whose filter matches, and schedules it to run.
+3. Finally `application.run_polling()` starts the loop.  For each new update, the application goes through its handlers in the order you added them and runs the first one that matches; the others in the same group are skipped.  By default it finishes one update before it starts the next.
 
 ### Asynchronous handlers
 
-Handlers defined with `async def` can `await` other asynchronous functions without blocking the event loop.  For example, if your bot makes an HTTP request to another API, it should `await` the request so other handlers can run concurrently.  All examples in this tutorial use async handlers.
+Handlers defined with `async def` can `await` other asynchronous functions without blocking the event loop.  For example, if your bot makes an HTTP request to another API, it should `await` the request instead of blocking.  Awaiting alone does not let the bot answer two people at the same time: updates are still handled one after another unless you turn on `concurrent_updates` when you build the application (not together with `ConversationHandler`) or add the slow handler with `block=False`.  All examples in this tutorial use async handlers.
 
 ### Concurrency pitfalls
 
@@ -48,9 +48,9 @@ By reading through your own code and the framework docs, you gained a mental mod
 
 ## Common mistakes
 
-- **Running blocking functions** inside handlers.  If you must call a blocking function, wrap it in a thread or process executor using `Application.run_async`.
+- **Running blocking functions** inside handlers.  If you must call a blocking function, run it in a thread with `await asyncio.to_thread(your_function)`.
 - **Creating multiple applications** in the same process.  Only one `Application` should run at a time.
-- **Expecting sequential execution** of handlers.  The dispatcher may run multiple handlers concurrently; do not assume order unless you set `block=False` and handle concurrency explicitly.
+- **Turning on concurrency without a reason**.  By default updates are handled in order, one at a time.  With `block=False` or `concurrent_updates` that order is gone, and two handlers can change the same data at once.
 
 ## Troubleshooting links
 

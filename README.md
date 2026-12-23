@@ -49,7 +49,7 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
    cd examples/01-echo-bot
    python bot.py
    ```
-   Start a chat with your bot in the Telegram app, send `/start` or any message, and see it echo your text.
+   Run this from the repository folder. Start a chat with your bot in the Telegram app, send `/start` or any message, and see it echo your text. Stop the bot with Ctrl+C.
 
 For a structured journey, follow the [Full Course](docs/00-overview-and-mental-model.md) from Stage 0 to Stage 11.  The **Quickstart lane** summarises the essential steps, the **Reference lane** provides definitions and the **Troubleshooting lane** helps diagnose issues.
 

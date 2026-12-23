@@ -1,0 +1,13 @@
+# Docker sends the whole folder to the builder. Keep secrets, saved user data and junk out of it.
+.env
+.env.*
+!.env.example
+**/.env
+.git
+venv
+.venv
+env
+**/__pycache__
+**/*.pkl
+**/*.sqlite
+**/*.log

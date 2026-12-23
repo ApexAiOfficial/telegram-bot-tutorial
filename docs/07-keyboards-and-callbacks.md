@@ -20,11 +20,12 @@ Bots become more user-friendly when they offer buttons for common actions.  Inli
 
 ## Sending an inline keyboard
 
-1. **Create the example folder**:
+1. **Stop the last bot** with Ctrl+C (two copies with the same token block each other), then go to this example’s folder.  The folder and a finished `bot.py` are already in the repository, so you can also just read and run that file:
    ```bash
-   mkdir -p examples/03-inline-keyboard
+   cd ../..
    cd examples/03-inline-keyboard
    ```
+   `cd ../..` takes you from the previous example back to the repository folder.  Skip it if you are there already.
 2. **Write `bot.py`** to send a keyboard on `/start`:
    ```python
    import os
@@ -45,14 +46,13 @@ Bots become more user-friendly when they offer buttons for common actions.  Inli
            "Choose an action:", reply_markup=reply_markup
        )
 
-   async def main() -> None:
+   def main() -> None:
        application = Application.builder().token(TOKEN).build()
        application.add_handler(CommandHandler("start", start))
        application.run_polling()
 
    if __name__ == "__main__":
-       import asyncio
-       asyncio.run(main())
+       main()
    ```
 3. **Run and test**:
    ```bash
@@ -66,11 +66,12 @@ This example does not handle the callback yet; pressing a button will show a loa
 
 Callback queries require two things: a handler that matches `CallbackQueryHandler` and a call to `answerCallbackQuery` to stop the client’s loading animation.  Let’s extend our bot in a separate example.
 
-1. **Create a new folder**:
+1. **Stop the last bot** with Ctrl+C (two copies with the same token block each other), then go to this example’s folder.  The folder and a finished `bot.py` are already in the repository, so you can also just read and run that file:
    ```bash
-   mkdir -p examples/04-callback-queries
+   cd ../..
    cd examples/04-callback-queries
    ```
+   `cd ../..` takes you from the previous example back to the repository folder.  Skip it if you are there already.
 2. **Write `bot.py`** with callback handling:
    ```python
    import os
@@ -106,15 +107,14 @@ Callback queries require two things: a handler that matches `CallbackQueryHandle
                "This is an example.  Use /start to see the keyboard again."
            )
 
-   async def main() -> None:
+   def main() -> None:
        application = Application.builder().token(TOKEN).build()
        application.add_handler(CommandHandler("start", start))
        application.add_handler(CallbackQueryHandler(button))
        application.run_polling()
 
    if __name__ == "__main__":
-       import asyncio
-       asyncio.run(main())
+       main()
    ```
 3. **Run the bot** and press the buttons.  You should see the message update to reflect your choice.
 

@@ -20,6 +20,7 @@ This example shows how to run your bot inside a Docker container.  Containerisin
    cp .env.example .env
    # edit .env and set BOT_TOKEN=your token
    ```
+   The `.dockerignore` file in the repository root keeps `.env` out of what Docker reads for the build.
 3. Run the container from the repository root, passing the environment file:
    ```bash
    docker run --env-file .env telegram-bot-example:latest
