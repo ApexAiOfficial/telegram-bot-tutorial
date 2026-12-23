@@ -1,6 +1,6 @@
 # Deployment on Render (canonical)
 
-This guide shows how to deploy your bot using the **Render** platform.  Render is the canonical hosting solution for this tutorial because it offers persistent services, managed TLS, custom domains, health checks, and simple configuration.  **Use the paid Starter tier** for production bots; the free tier is suitable only for demonstrations because a free service spins down after 15 minutes without traffic and takes about a minute to wake up again.
+This guide shows how to deploy your bot using the **Render** platform.  Render is the canonical hosting solution for this tutorial because it offers persistent services, managed TLS, custom domains, health checks, and simple configuration.  **Use a paid plan** for production bots; the free tier is suitable only for demonstrations because a free service spins down after 15 minutes without traffic and takes about a minute to wake up again.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ This guide shows how to deploy your bot using the **Render** platform.  Render i
    python examples/11-webhook-deploy/bot.py
    ```
    Adjust the path if your main script is elsewhere.
-8. Choose the **Paid** plan (Starter).  The free plan is for demos only and will spin down.
+8. Choose a **paid** plan; the smallest one (0.5 CPU, 512 MB, formerly called Starter) is enough.  The free plan is for demos only and will spin down.  See [Render’s plan names](https://render.com/docs/compute-plans-update).
 
 ## Step 2 – Configure environment variables
 
@@ -35,6 +35,7 @@ Set the following environment variables under the **Environment** section:
 | `BOT_TOKEN` | Your bot token from BotFather | Mandatory |
 | `ADMIN_IDS` | Comma-separated list of Telegram user IDs | Optional |
 | `WEBHOOK_URL` | `https://<your-service-name>.onrender.com/webhook` | Must match your service’s domain and route |
+| `PYTHON_VERSION` | A full version number, such as `3.13.4` | Optional. New Render services use Python 3.14, which PTB 22.8 supports; set this only if you want the tutorial’s 3.13 ([Render: Python version](https://render.com/docs/python-version)) |
 | `PORT` | Automatically provided by Render (do **not** set) | The webhook example reads `PORT` and passes it to `run_webhook` |
 | `WEBHOOK_SECRET` | A 16-256 character random value using letters, digits, `_`, or `-` (required for this public webhook path) | Required so Telegram webhook requests are authenticated with the secret-token header |
 
@@ -68,7 +69,7 @@ Files are a separate problem, and not only on the free tier: every Render servic
 
 * **Bot doesn’t respond**: Check the webhook status using `getWebhookInfo`.  Ensure the URL is correct and uses `https://`.
 * **502/504 errors**: Your bot may be listening on the wrong port.  Make sure your code listens on the `PORT` Render injects.  PTB’s `run_webhook` defaults to port 80, so pass the port in, as the example does.
-* **Webhook fails with timeout**: The bot must respond quickly (<5 seconds).  Long tasks should be offloaded to background jobs.
+* **Webhook fails with timeout**: The bot must answer Telegram quickly.  Long tasks should be offloaded to background jobs.
 * **Secret token mismatch**: If you set a `WEBHOOK_SECRET`, verify that your code checks the `X-Telegram-Bot-Api-Secret-Token` header.
 
 For additional assistance, consult Render’s [official documentation](https://docs.render.com/) and PTB’s [`Application.run_webhook` reference](https://docs.python-telegram-bot.org/en/v22.8/telegram.ext.application.html#telegram.ext.Application.run_webhook).

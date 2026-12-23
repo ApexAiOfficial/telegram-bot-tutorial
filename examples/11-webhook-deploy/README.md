@@ -6,13 +6,24 @@ The canonical `requirements.txt` installs `python-telegram-bot[webhooks]==22.8`,
 
 ## Local webhook test with ngrok
 
-```bash
-export BOT_TOKEN=your_token
-export WEBHOOK_URL=https://your-ngrok-host.example/webhook
-export WEBHOOK_SECRET='use_a_long_random_secret_1234'
-export PORT=8443
-python examples/11-webhook-deploy/bot.py
-```
+1. Start a tunnel to port 8443 in its own terminal and leave it running: `ngrok http 8443`. It shows a public `https://` address.
+2. Make a random secret:
+   ```bash
+   python -c "import secrets; print(secrets.token_urlsafe(32))"
+   ```
+3. Open the `.env` file in the repository folder in an editor and fill in the values there. Don't type the token or the secret into a terminal command, because the shell keeps a history.
+   ```
+   BOT_TOKEN=the token from BotFather
+   WEBHOOK_URL=https://the-address-ngrok-shows/webhook
+   WEBHOOK_SECRET=the random secret from step 2
+   PORT=8443
+   ```
+4. Start the bot from the repository folder:
+   ```bash
+   python examples/11-webhook-deploy/bot.py
+   ```
+
+When you go back to a polling example, stop this bot first. The polling examples remove the webhook when they start.
 
 PTB's `run_webhook()` receives the full public `webhook_url` and `secret_token`, so it can register the webhook itself. You do not need a second manual `setWebhook` call when using this path.
 

@@ -16,15 +16,16 @@ Most real bots need to remember things: which step of a conversation the user is
 ## Code/files involved
 
 * `examples/06-simple-state/bot.py` – demonstrates a two-step conversation using `ConversationHandler`.
-* `examples/07-persistence/bot.py` – demonstrates saving and loading data using PTB’s `PicklePersistence` (file-based) or `DictPersistence`.
+* `examples/07-persistence/bot.py` – demonstrates saving and loading data using PTB’s `PicklePersistence`, which keeps it in a file.
 
 ## Building a simple conversation
 
-1. **Create the folder**:
+1. **Stop the last bot** with Ctrl+C (two copies with the same token block each other), then go to this example’s folder.  The folder and a finished `bot.py` are already in the repository, so you can also just read and run that file:
    ```bash
-   mkdir -p examples/06-simple-state
+   cd ../..
    cd examples/06-simple-state
    ```
+   `cd ../..` takes you from the previous example back to the repository folder.  Skip it if you are there already.
 2. **Write `bot.py`** for a multi-step conversation:
    ```python
    import os
@@ -94,11 +95,12 @@ Most real bots need to remember things: which step of a conversation the user is
 
 In the previous example, `context.user_data` is stored in memory and is lost when the bot restarts.  PTB provides persistence classes that save and restore user data, chat data, and conversation states.
 
-1. **Create the folder**:
+1. **Stop the last bot** with Ctrl+C (two copies with the same token block each other), then go to this example’s folder.  The folder and a finished `bot.py` are already in the repository, so you can also just read and run that file:
    ```bash
-   mkdir -p examples/07-persistence
+   cd ../..
    cd examples/07-persistence
    ```
+   `cd ../..` takes you from the previous example back to the repository folder.  Skip it if you are there already.
 2. **Write `bot.py`** using `PicklePersistence`:
    ```python
    import os
@@ -157,7 +159,7 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
    if __name__ == "__main__":
        main()
    ```
-3. **Run the bot**, set your favourite colour, then stop and restart it.  The bot should remember your choice on the next `/start`.
+3. **Run the bot**, set your favourite colour, then stop it with Ctrl+C and start it again.  The bot should remember your choice on the next `/start`.  PTB writes the file once a minute and when you stop the bot with Ctrl+C, so a crash can lose the last minute.
 
 ## Verify it
 

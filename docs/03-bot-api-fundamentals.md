@@ -20,7 +20,7 @@ The Telegram Bot API defines how your bot communicates with Telegram’s servers
 
 ## Run it
 
-1. **Navigate to the example folder**:
+1. **Go to the example folder**, from the repository folder:
    ```bash
    cd examples/01-echo-bot
    ```
@@ -64,7 +64,7 @@ The Telegram Bot API defines how your bot communicates with Telegram’s servers
 
 ## Verify it
 
-* The bot process prints “`Bot is polling`” (from the underlying library) and continues running.
+* The program keeps running and does not return to the prompt.  It prints nothing; that is normal.  Stop it with Ctrl+C.
 * Your bot responds to `/start` and echoes your messages.
 
 ## What just happened
@@ -75,7 +75,7 @@ You wrote a minimal bot using `python-telegram-bot`.  You imported `Application`
 
 - **Forgetting to load the `.env` file.** Without `load_dotenv()` the token may be `None`, causing authentication errors.
 - **Using `print(update.message.text)` instead of replying.** Your bot must use `reply_text` to send messages via the Bot API.
-- **Not excluding commands from the echo handler.** If you don’t use `~filters.COMMAND`, the echo handler will also respond to `/start`, resulting in duplicate replies.
+- **Not excluding commands from the echo handler.** If you don’t use `~filters.COMMAND`, the bot also echoes commands it has no handler for, such as `/hello`.  If the echo handler is added before the `/start` handler, it even answers `/start` itself.
 
 ## Troubleshooting links
 

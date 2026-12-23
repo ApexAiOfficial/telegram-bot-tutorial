@@ -28,7 +28,7 @@ The research behind this tutorial recommends the following priorities:
 2. **Railway** – good alternative if you prefer a different UI or pricing structure.  It supports web services, background/worker processes, managed public domains, and both polling/webhook architectures depending on service type.
 3. **DigitalOcean App Platform** – another viable option with similar features.  Pricing may be higher and free credits expire.
 4. **VPS (e.g. Hetzner Cloud)** – offers full control with a virtual server.  Suitable for advanced users comfortable managing Linux, firewalls, TLS certificates, and reverse proxies like Nginx.
-5. **Fly.io** – comparison only.  Suitable for small projects but limited free tier and region selection.
+5. **Fly.io** – comparison only.  Suitable for small projects; its free plan is a small monthly credit, so check what a bot that runs all day costs ([Fly.io pricing](https://fly.io/docs/about/pricing/)).
 6. **Serverless platforms (AWS Lambda, Vercel Functions)** – not recommended for the first beginner deployment because function packaging, request handling, and platform limits add complexity. Webhooks themselves are request-based and can fit HTTP functions.
 
 ## Preparing your bot
