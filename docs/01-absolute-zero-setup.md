@@ -46,11 +46,11 @@ Many beginners are derailed before they ever write a line of bot code because th
    ```bash
    pip install -r requirements.txt
    ```
-5. **Set up environment variables**:
+5. **Set up environment variables**.  Do this only once: copying again would replace your token with the empty template.
    ```bash
    cp .env.example .env
    ```
-   Do this only once: copying again would replace your token with the empty template. All examples share this one file.
+   All examples share this one file.
    Open `.env` in a text editor and set `BOT_TOKEN` to the token you will generate in the next step.  Leave `ADMIN_IDS` empty; stage 09 shows you how to find your own user ID.
 6. **Create your bot using BotFather**:
    * Open Telegram and start a chat with [@BotFather](https://t.me/BotFather).
