@@ -24,10 +24,12 @@ if not TOKEN:
     raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
 ASK_NAME, ASK_AGE = range(2)
+# New text messages only: not commands, and not edits of an earlier message.
+ANSWER = filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    await update.message.reply_text("Hi! What is your name?")
+    await update.effective_message.reply_text("Hi! What is your name?")
     return ASK_NAME
 
 
@@ -52,7 +54,7 @@ async def ask_age(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
 
 
 async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    await update.message.reply_text(
+    await update.effective_message.reply_text(
         "Conversation cancelled.", reply_markup=ReplyKeyboardRemove()
     )
     return ConversationHandler.END
@@ -63,8 +65,8 @@ def main() -> None:
     conv_handler = ConversationHandler(
         entry_points=[CommandHandler("start", start)],
         states={
-            ASK_NAME: [MessageHandler(filters.TEXT & ~filters.COMMAND, ask_name)],
-            ASK_AGE: [MessageHandler(filters.TEXT & ~filters.COMMAND, ask_age)],
+            ASK_NAME: [MessageHandler(ANSWER, ask_name)],
+            ASK_AGE: [MessageHandler(ANSWER, ask_age)],
         },
         fallbacks=[CommandHandler("cancel", cancel)],
     )

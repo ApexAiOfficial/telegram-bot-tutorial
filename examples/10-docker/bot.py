@@ -17,7 +17,7 @@ if not TOKEN:
     raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text("Docker example running. Send me any text.")
+    await update.effective_message.reply_text("Docker example running. Send me any text.")
 
 async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if update.message and update.message.text:

@@ -49,7 +49,7 @@ Many beginners are derailed before they ever write a line of bot code because th
    ```bash
    cp .env.example .env
    ```
-   Open `.env` in a text editor and set `BOT_TOKEN` to the token you will generate in the next step.  Optionally set `ADMIN_IDS` to your own Telegram user ID.
+   Open `.env` in a text editor and set `BOT_TOKEN` to the token you will generate in the next step.  Leave `ADMIN_IDS` empty; stage 09 shows you how to find your own user ID.
 6. **Create your bot using BotFather**:
    * Open Telegram and start a chat with [@BotFather](https://t.me/BotFather).
    * Send `/start` and follow the prompts.

@@ -21,7 +21,7 @@ if not TOKEN:
     raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text("Welcome! Use /help to see available commands.")
+    await update.effective_message.reply_text("Welcome! Use /help to see available commands.")
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     text = (
@@ -30,14 +30,14 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         "/help – show this help message\n"
         "/caps <text> – convert text to uppercase"
     )
-    await update.message.reply_text(text)
+    await update.effective_message.reply_text(text)
 
 async def caps(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if context.args:
         text_caps = ' '.join(context.args).upper()
-        await update.message.reply_text(text_caps)
+        await update.effective_message.reply_text(text_caps)
     else:
-        await update.message.reply_text("Usage: /caps <text>")
+        await update.effective_message.reply_text("Usage: /caps <text>")
 
 async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if update.message and update.message.text:

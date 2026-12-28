@@ -25,20 +25,27 @@ if not TOKEN:
     raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
 ASK_FAVORITE = 0
+# New text messages only: not commands, and not edits of an earlier message.
+ANSWER = filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND
+# Longer answers are not saved: a message may hold 4,096 characters, and the bot repeats this text in its own.
+MAX_LENGTH = 64
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     favorite = context.user_data.get("favorite_color")
     if favorite:
-        await update.message.reply_text(
+        await update.effective_message.reply_text(
             f"Your favourite colour is still {favorite}. Send a new one or /cancel."
         )
     else:
-        await update.message.reply_text("What is your favourite colour?")
+        await update.effective_message.reply_text("What is your favourite colour?")
     return ASK_FAVORITE
 
 
 async def set_favorite(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    if len(update.message.text) > MAX_LENGTH:
+        await update.message.reply_text("That is too long for a colour. Please send a shorter one.")
+        return ASK_FAVORITE
     context.user_data["favorite_color"] = update.message.text
     await update.message.reply_text(
         f"Got it! I will remember that your favourite colour is {update.message.text}."
@@ -47,7 +54,7 @@ async def set_favorite(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
 
 
 async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    await update.message.reply_text("Okay, nothing saved.")
+    await update.effective_message.reply_text("Okay, nothing saved.")
     return ConversationHandler.END
 
 
@@ -57,7 +64,7 @@ def main() -> None:
     conv_handler = ConversationHandler(
         entry_points=[CommandHandler("start", start)],
         states={
-            ASK_FAVORITE: [MessageHandler(filters.TEXT & ~filters.COMMAND, set_favorite)],
+            ASK_FAVORITE: [MessageHandler(ANSWER, set_favorite)],
         },
         fallbacks=[CommandHandler("cancel", cancel)],
     )

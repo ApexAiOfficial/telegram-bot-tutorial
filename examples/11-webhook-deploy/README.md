@@ -6,6 +6,13 @@ The canonical `requirements.txt` installs `python-telegram-bot[webhooks]==22.8`,
 
 ## Local webhook test with ngrok
 
+[ngrok](https://ngrok.com/) is a separate program that gives your computer a public `https://` address for a while. It is not part of `requirements.txt`. You need it once:
+
+- Install it from [ngrok.com/download](https://ngrok.com/download) and check it with `ngrok version`.
+- Create an ngrok account and connect the program to it, as [ngrok's start guide](https://ngrok.com/docs/start) shows. Without this step the tunnel does not open.
+
+If you don't want another account, skip this part and use one of the [deployment guides](../../deployment/) instead; there the platform gives you the address.
+
 1. Start a tunnel to port 8443 in its own terminal and leave it running: `ngrok http 8443`. It shows a public `https://` address.
 2. Make a random secret:
    ```bash

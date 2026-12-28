@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.  Dates are 
 
 ### Fixed
 
+- Example 08: it asked for your own numeric user ID and never said how to find it. New command `/myid` shows it, and the steps start with an empty `ADMIN_IDS`.
+- Example 11: the ngrok test now says that ngrok is a separate program that needs an account, with links, and names the way without it.
+- Editing an old message into a command made the examples log an `AttributeError`, because `update.message` is empty for an edit. Command functions now use `update.effective_message`; the conversation examples (06, 07, 12) take only new messages as answers. Chapter 6 explains it.
+- Examples 07 and 12: a colour longer than 64 characters is refused. Before, a very long one was saved and the bot could then no longer show it.
+- Privacy mode: after turning it off, the bot has to be removed from a group and added again (chapter 6, troubleshooting).
+- Troubleshooting: a bot's owner can invite up to 10 users at once since Bot API 10.5, so "bots can never write first" is no longer the whole truth.
 - Chapter 7: both scripts stopped at once with `This event loop is already running`, because `run_polling()` was called inside `asyncio.run()`. They now use a plain `main()`, as the files in `examples/` already did.
 - Chapters 6 to 8: every step says to stop the last bot and starts from the right folder. Before, `mkdir -p` and `cd` made a second set of folders inside the previous example.
 - Chapter 4: updates are handled one at a time by default, and the first matching handler wins. The text said the opposite, and named `Application.run_async`, which does not exist.

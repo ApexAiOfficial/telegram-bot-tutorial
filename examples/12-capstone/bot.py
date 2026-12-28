@@ -27,6 +27,10 @@ if not TOKEN:
     raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
 ASK_FAVORITE = 0
+# New text messages only: not commands, and not edits of an earlier message.
+ANSWER = filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND
+# Longer answers are not saved: a message may hold 4,096 characters, and the bot repeats this text in its own.
+MAX_LENGTH = 64
 
 
 def main_menu() -> InlineKeyboardMarkup:
@@ -38,7 +42,7 @@ def main_menu() -> InlineKeyboardMarkup:
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text(
+    await update.effective_message.reply_text(
         "Welcome to the capstone bot!", reply_markup=main_menu()
     )
 
@@ -67,6 +71,9 @@ async def ask_favorite(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
 
 
 async def set_favorite(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+    if len(update.message.text) > MAX_LENGTH:
+        await update.message.reply_text("That is too long for a colour. Please send a shorter one.")
+        return ASK_FAVORITE
     context.user_data["favorite_color"] = update.message.text
     await update.message.reply_text(
         f"Favourite colour saved as {update.message.text}.", reply_markup=main_menu()
@@ -75,7 +82,7 @@ async def set_favorite(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
 
 
 async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    await update.message.reply_text("Cancelled.", reply_markup=main_menu())
+    await update.effective_message.reply_text("Cancelled.", reply_markup=main_menu())
     return ConversationHandler.END
 
 
@@ -88,7 +95,7 @@ def main() -> None:
     conv_handler = ConversationHandler(
         entry_points=[CallbackQueryHandler(ask_favorite, pattern="^UPDATE$")],
         states={
-            ASK_FAVORITE: [MessageHandler(filters.TEXT & ~filters.COMMAND, set_favorite)],
+            ASK_FAVORITE: [MessageHandler(ANSWER, set_favorite)],
         },
         fallbacks=[CommandHandler("cancel", cancel)],
         allow_reentry=True,
