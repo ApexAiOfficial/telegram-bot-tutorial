@@ -22,6 +22,7 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
    ```bash
    python3 --version
    ```
+   On Windows (PowerShell), use `py -3.13 --version`.
    The tutorial uses Python 3.13.x as its baseline; Python 3.14 exists but may not yet be the default on your platform ([Python 3.14.0 release notes](https://www.python.org/downloads/release/python-3140/)).
 2. **Clone this repository** and change into its directory:
    ```bash
@@ -33,7 +34,7 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
    python3 -m venv venv
    source venv/bin/activate
    ```
-   On Windows (PowerShell), run `py -m venv venv` and then `venv\Scripts\Activate.ps1` instead. If PowerShell refuses to run the script, allow local scripts for your user once with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
+   On Windows (PowerShell), run `py -3.13 -m venv venv` and then `venv\Scripts\Activate.ps1` instead. If PowerShell refuses to run the script, allow local scripts for your user once with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
 4. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
@@ -41,7 +42,7 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
 5. **Configure your environment**:
    ```bash
    cp .env.example .env
-   # edit .env and set BOT_TOKEN (ADMIN_IDS can wait until stage 09)
+   # only the first time; then edit .env and set BOT_TOKEN (ADMIN_IDS can wait until stage 09)
    ```
    Never commit `.env` or your real token.
 6. **Run the first example**:

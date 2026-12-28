@@ -12,11 +12,7 @@ This example demonstrates how to register multiple command handlers and a messag
    ```bash
    pip install python-telegram-bot==22.8 python-dotenv
    ```
-2. Copy and edit the `.env` file:
-   ```bash
-   cp ../../.env.example .env
-   # edit .env to set BOT_TOKEN=your token
-   ```
+2. Check that the `.env` file in the repository folder contains your `BOT_TOKEN`.  All examples share that one file.
 3. Run the bot:
    ```bash
    python bot.py

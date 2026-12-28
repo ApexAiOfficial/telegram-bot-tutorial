@@ -30,3 +30,11 @@ This capstone example combines several features learned throughout the tutorial:
 
 - Forgetting to specify `allow_reentry=True` in the conversation handler.  Without it, callback queries may not trigger the conversation again.
 - Registering a generic callback query handler before the conversation handler.  The `UPDATE` callback must enter the conversation first, while `SHOW` is handled by a separate pattern-specific callback handler.
+
+## Where to go next
+
+You have reached the last example.  From here you can:
+
+* Pick your next feature in the [capability map](../../docs/11-capability-map.md).
+* Put your bot online with [chapter 10](../../docs/10-hosting-and-deployment.md) and the [deployment guides](../../deployment/).
+* Go through the [smoke test checklist](../../qa/smoke-test-checklist.md) to check that every example works for you.

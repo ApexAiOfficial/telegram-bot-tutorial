@@ -20,9 +20,11 @@ This example introduces **conversation state** using a `ConversationHandler`.  T
 * Added `ConversationHandler` to manage multi-step interactions.
 * Introduced `context.user_data` to store user-specific information (name) across steps.
 * Used `ReplyKeyboardMarkup` to provide quick reply options for the age question.
+* Checked each answer before using it: a very long name or an unknown age group is asked for again.
 
 ## Common mistakes
 
 - Returning the wrong state value from a handler.  Each handler must return the next state constant or `ConversationHandler.END`.
 - Storing data in a global variable instead of `context.user_data`, which would mix data from different users.
+- Trusting that people tap the buttons of a reply keyboard.  They can still type anything, so check the text.
 - Not removing the reply keyboard with `ReplyKeyboardRemove()` at the end of the conversation.

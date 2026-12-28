@@ -44,6 +44,10 @@ Most real bots need to remember things: which step of a conversation the user is
    TOKEN = os.getenv("BOT_TOKEN")
 
    ASK_NAME, ASK_AGE = range(2)
+   # The bot repeats the name in its own messages, and a message may hold 4,096 characters.
+   MAX_LENGTH = 64
+   AGE_GROUPS = ["Under 18", "18–30", "30+"]
+   AGE_KEYBOARD = ReplyKeyboardMarkup([AGE_GROUPS], one_time_keyboard=True, resize_keyboard=True)
    # New text messages only: not commands, and not edits of an earlier message.
    ANSWER = filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND
 
@@ -52,17 +56,21 @@ Most real bots need to remember things: which step of a conversation the user is
        return ASK_NAME
 
    async def ask_name(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+       if len(update.message.text) > MAX_LENGTH:
+           await update.message.reply_text("That is too long for a name. Please send a shorter one.")
+           return ASK_NAME
        context.user_data["name"] = update.message.text
        await update.message.reply_text(
-           f"Nice to meet you, {update.message.text}! How old are you?",
-           reply_markup=ReplyKeyboardMarkup([
-               ["Under 18", "18–30", "30+"]
-           ], one_time_keyboard=True, resize_keyboard=True),
+           f"Nice to meet you, {update.message.text}! How old are you?", reply_markup=AGE_KEYBOARD
        )
        return ASK_AGE
 
    async def ask_age(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
        age_group = update.message.text
+       # The buttons are only a suggestion: people can still type anything.
+       if age_group not in AGE_GROUPS:
+           await update.message.reply_text("Please choose one of the buttons.", reply_markup=AGE_KEYBOARD)
+           return ASK_AGE
        name = context.user_data.get("name", "there")
        await update.message.reply_text(
            f"Thank you {name}! You selected {age_group}.", reply_markup=ReplyKeyboardRemove()
@@ -91,7 +99,7 @@ Most real bots need to remember things: which step of a conversation the user is
    if __name__ == "__main__":
        main()
    ```
-3. **Run the bot** and talk through the conversation.  Try sending `/cancel` to abort.
+3. **Run the bot** and talk through the conversation.  Type something else instead of tapping an age button: the bot asks again, because it checks every answer before it uses it.  Try sending `/cancel` to abort.
 
 ## Adding persistence
 

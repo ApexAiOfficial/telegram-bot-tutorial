@@ -2,6 +2,8 @@
 
 This example shows how to run your bot inside a Docker container.  Containerising your bot makes deployments reproducible and portable across platforms that support Docker.
 
+**This stage is optional.**  No later example needs Docker.  To skip it, go on with [11 – Webhook Deployment](../11-webhook-deploy/README.md) or [12 – Capstone](../12-capstone/README.md).
+
 ## Files
 
 | File | Purpose |
@@ -9,17 +11,30 @@ This example shows how to run your bot inside a Docker container.  Containerisin
 | `bot.py` | The bot code (echo bot with `/start`). |
 | `Dockerfile` | Instructions to build a Docker image. |
 
+## Before you start: install Docker
+
+Docker is a separate program.  `requirements.txt` does not install it.
+
+1. Install it for your system:
+   * Windows: [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/).  The page lists what your PC needs, such as WSL 2 and virtualization.
+   * macOS: [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/).
+   * Linux: [Docker Engine](https://docs.docker.com/engine/install/).  To run `docker` without `sudo`, follow the [steps after the installation](https://docs.docker.com/engine/install/linux-postinstall/).
+2. On Windows and macOS, open Docker Desktop and wait until it says that the engine is running.
+3. Check it:
+   ```bash
+   docker version
+   ```
+   You should see a `Client` part and a `Server` part.  If there is an error instead of the `Server` part, the engine is not running yet, or your user may not use it.
+
 ## Building and running with Docker
+
+Stop the last bot with Ctrl+C first: two copies with the same token block each other.
 
 1. Build the Docker image **from the repository root** so the Dockerfile can copy `requirements.txt` and `.env.example`:
    ```bash
    docker build -f examples/10-docker/Dockerfile -t telegram-bot-example:latest .
    ```
-2. Prepare a local `.env` file at the repository root with your `BOT_TOKEN`:
-   ```bash
-   cp .env.example .env
-   # edit .env and set BOT_TOKEN=your token
-   ```
+2. Use the `.env` file you already have in the repository folder; it holds your `BOT_TOKEN`.  Don't copy `.env.example` over it, because that would delete your token and your admin ID.  Write the values without quotes: `docker run --env-file` passes quotes on as part of the value.
    The `.dockerignore` file in the repository root keeps `.env` out of what Docker reads for the build.
 3. Run the container from the repository root, passing the environment file:
    ```bash
@@ -36,4 +51,5 @@ This example shows how to run your bot inside a Docker container.  Containerisin
 ## Common mistakes
 
 - Building from the wrong directory.  Use the documented repo-root build command with `-f examples/10-docker/Dockerfile`.
+- Docker is installed but not running.  `docker version` then shows no `Server` part.
 - Not passing the `.env` file when running the container; the bot will raise an error due to missing `BOT_TOKEN`.
