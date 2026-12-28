@@ -24,7 +24,7 @@ if not TOKEN:
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Send a welcome message when the /start command is issued."""
-    await update.message.reply_text("Hello! I will echo your messages. Send me something.")
+    await update.effective_message.reply_text("Hello! I will echo your messages. Send me something.")
 
 async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Echo the user message back to them."""

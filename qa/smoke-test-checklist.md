@@ -24,7 +24,7 @@ cp .env.example .env
 | **05-structured-handlers** | `examples/05-structured-handlers` | `python main.py` | `/start` shows menu; buttons reply accordingly; `/help` shows help. | |
 | **06-simple-state** | repo root | `python examples/06-simple-state/bot.py` | `/start` asks for name, then age group; replies with confirmation; `/cancel` aborts. | |
 | **07-persistence** | repo root | `python examples/07-persistence/bot.py` | First run: `/start` asks for favourite colour and saves it. After restart: `/start` recalls the colour. | |
-| **08-admin-command** | repo root | `python examples/08-admin-command/bot.py` | `/admin` only responds for user IDs in `ADMIN_IDS`; others see denial. | |
+| **08-admin-command** | repo root | `python examples/08-admin-command/bot.py` | `/myid` shows your own user ID; `/admin` only responds for user IDs in `ADMIN_IDS`; others see denial. | |
 | **09-logging-errors** | repo root | `python examples/09-logging-errors/bot.py` | `/start` prints message; `/error` triggers error, logs stack trace, and replies with generic error message. | |
 | **10-docker** | repo root | `docker build -f examples/10-docker/Dockerfile -t telegram-bot-example:latest .` then `docker run --env-file .env telegram-bot-example:latest` | Behaves like the echo bot; `/start` and text messages work. | |
 | **11-webhook-deploy** | repo root | `WEBHOOK_URL=https://example.com/webhook WEBHOOK_SECRET=test_secret_123456 PORT=8443 python examples/11-webhook-deploy/bot.py` | Webhook server starts; after setting a real webhook on a real host, messages are delivered via webhook. | |

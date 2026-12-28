@@ -17,7 +17,7 @@ from keyboards import main_menu
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Send a menu with buttons on /start."""
-    await update.message.reply_text(
+    await update.effective_message.reply_text(
         "Welcome! Choose an option:", reply_markup=main_menu()
     )
 
@@ -29,7 +29,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         "/start – show main menu\n"
         "/help – show this help message"
     )
-    await update.message.reply_text(text)
+    await update.effective_message.reply_text(text)
 
 
 async def handle_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

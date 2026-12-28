@@ -41,7 +41,7 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
 5. **Configure your environment**:
    ```bash
    cp .env.example .env
-   # edit .env and set BOT_TOKEN and ADMIN_IDS
+   # edit .env and set BOT_TOKEN (ADMIN_IDS can wait until stage 09)
    ```
    Never commit `.env` or your real token.
 6. **Run the first example**:

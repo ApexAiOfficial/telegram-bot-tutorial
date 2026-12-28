@@ -44,9 +44,11 @@ Most real bots need to remember things: which step of a conversation the user is
    TOKEN = os.getenv("BOT_TOKEN")
 
    ASK_NAME, ASK_AGE = range(2)
+   # New text messages only: not commands, and not edits of an earlier message.
+   ANSWER = filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-       await update.message.reply_text("Hi! What is your name?")
+       await update.effective_message.reply_text("Hi! What is your name?")
        return ASK_NAME
 
    async def ask_name(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
@@ -68,7 +70,7 @@ Most real bots need to remember things: which step of a conversation the user is
        return ConversationHandler.END
 
    async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-       await update.message.reply_text(
+       await update.effective_message.reply_text(
            "Conversation cancelled.", reply_markup=ReplyKeyboardRemove()
        )
        return ConversationHandler.END
@@ -78,8 +80,8 @@ Most real bots need to remember things: which step of a conversation the user is
        conv_handler = ConversationHandler(
            entry_points=[CommandHandler("start", start)],
            states={
-               ASK_NAME: [MessageHandler(filters.TEXT & ~filters.COMMAND, ask_name)],
-               ASK_AGE: [MessageHandler(filters.TEXT & ~filters.COMMAND, ask_age)],
+               ASK_NAME: [MessageHandler(ANSWER, ask_name)],
+               ASK_AGE: [MessageHandler(ANSWER, ask_age)],
            },
            fallbacks=[CommandHandler("cancel", cancel)],
        )
@@ -120,19 +122,25 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
    TOKEN = os.getenv("BOT_TOKEN")
 
    ASK_FAVORITE = 0
+   # New text messages only: not commands, and not edits of an earlier message.
+   ANSWER = filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND
+   # Longer answers are not saved: a message may hold 4,096 characters, and the bot repeats this text in its own.
+   MAX_LENGTH = 64
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-       user_id = update.effective_user.id
        favorite = context.user_data.get("favorite_color")
        if favorite:
-           await update.message.reply_text(
+           await update.effective_message.reply_text(
                f"Your favorite color is still {favorite}. Send a new one or /cancel."
            )
        else:
-           await update.message.reply_text("What is your favorite color?")
+           await update.effective_message.reply_text("What is your favorite color?")
        return ASK_FAVORITE
 
    async def set_favorite(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
+       if len(update.message.text) > MAX_LENGTH:
+           await update.message.reply_text("That is too long for a color. Please send a shorter one.")
+           return ASK_FAVORITE
        context.user_data["favorite_color"] = update.message.text
        await update.message.reply_text(
            f"Got it! I will remember that your favorite color is {update.message.text}."
@@ -140,7 +148,7 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
        return ConversationHandler.END
 
    async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-       await update.message.reply_text("Okay, nothing saved.")
+       await update.effective_message.reply_text("Okay, nothing saved.")
        return ConversationHandler.END
 
    def main() -> None:
@@ -149,7 +157,7 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
        conv_handler = ConversationHandler(
            entry_points=[CommandHandler("start", start)],
            states={
-               ASK_FAVORITE: [MessageHandler(filters.TEXT & ~filters.COMMAND, set_favorite)],
+               ASK_FAVORITE: [MessageHandler(ANSWER, set_favorite)],
            },
            fallbacks=[CommandHandler("cancel", cancel)],
        )

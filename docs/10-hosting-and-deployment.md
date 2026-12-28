@@ -68,7 +68,7 @@ You reviewed the hosting landscape and learned what to do before deploying.  You
 
 If your deployment does not receive updates:
 
-- Use `getWebhookInfo` via `curl` or Telegram API to see webhook errors.
+- Ask Telegram for webhook errors with `getWebhookInfo`.  The [VPS guide](../deployment/vps-generic.md) shows a way that keeps the token out of your shell history.
 - Check platform logs for startup failures or port binding errors.
 - Ensure that the firewall/security groups allow inbound HTTPS traffic on the correct port.
 

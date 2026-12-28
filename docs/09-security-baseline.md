@@ -39,12 +39,12 @@ ADMIN_IDS = {int(uid) for uid in os.getenv("ADMIN_IDS", "").split(",") if uid}
 async def admin_only(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     user_id = update.effective_user.id
     if user_id not in ADMIN_IDS:
-        await update.message.reply_text("You are not authorised to run this command.")
+        await update.effective_message.reply_text("You are not authorised to run this command.")
         return
     # perform the admin action
 ```
 
-Provide clear instructions for adding your own Telegram user ID to `ADMIN_IDS` in `.env`.
+`ADMIN_IDS` holds numeric user IDs, not `@usernames`.  To find yours, run [example 08](../examples/08-admin-command/README.md) and send it `/myid`; then put the number into `.env` and restart the bot.  While the list is empty, the bot refuses everyone.
 
 ### 4. Validate webhooks
 

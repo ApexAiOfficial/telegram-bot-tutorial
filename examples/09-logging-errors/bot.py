@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text("Logging example running. Use /error to trigger an error.")
+    await update.effective_message.reply_text("Logging example running. Use /error to trigger an error.")
 
 
 async def error_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
