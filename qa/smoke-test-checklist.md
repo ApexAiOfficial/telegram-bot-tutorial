@@ -11,7 +11,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-On Windows (PowerShell), use `py -3.13 -m venv venv` and `venv\Scripts\Activate.ps1` for the first two lines.  Then `python --version` shows `Python 3.13.x` on every system.
+On Windows (PowerShell), use `py -3.13 -m venv venv` and `venv\Scripts\Activate.ps1` for the first two lines.  On macOS and Linux, check `python3 --version` first; if it is not 3.13, use `python3.13 -m venv venv`.  With the environment active, `python --version` shows `Python 3.13.x`.
 
 If there is no `.env` yet, copy `.env.example` to `.env`.  If there is one, keep it, because a new copy would replace your token.  Open it in an editor and set `BOT_TOKEN`, and `ADMIN_IDS` for the admin example.
 

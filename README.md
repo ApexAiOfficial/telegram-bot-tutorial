@@ -22,7 +22,7 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
    ```bash
    python3 --version
    ```
-   On Windows (PowerShell), use `py -3.13 --version`.
+   On Windows (PowerShell), use `py -3.13 --version`. If macOS or Linux shows another version, try `python3.13 --version`, and use `python3.13` instead of `python3` in step 3.
    The tutorial uses Python 3.13.x as its baseline; Python 3.14 exists but may not yet be the default on your platform ([Python 3.14.0 release notes](https://www.python.org/downloads/release/python-3140/)).
 2. **Clone this repository** and change into its directory:
    ```bash
@@ -39,10 +39,10 @@ The *Full Course* begins at Stage 0, but impatient readers can jump straight in
    ```bash
    pip install -r requirements.txt
    ```
-5. **Configure your environment**:
+5. **Configure your environment**.  Do this only the first time, because copying again would replace your token:
    ```bash
    cp .env.example .env
-   # only the first time; then edit .env and set BOT_TOKEN (ADMIN_IDS can wait until stage 09)
+   # edit .env and set BOT_TOKEN (ADMIN_IDS can wait until stage 09)
    ```
    Never commit `.env` or your real token.
 6. **Run the first example**:

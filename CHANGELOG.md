@@ -7,7 +7,8 @@ All notable changes to this project will be documented in this file.  Dates are 
 ### Fixed
 
 - Example 10: says that Docker is a separate program, how to install and check it, and that the stage can be skipped.
-- Examples 01, 02 and 10 and the QA checklist no longer tell you to copy `.env.example` again. In stage 10 that deleted your token and admin ID, and a copy inside an example folder was read instead of your real `.env`.
+- Examples 01, 02 and 10 and the QA checklist no longer tell you to copy `.env.example` again. In stage 10 that deleted your token and admin ID, and a copy inside an example folder was read instead of your real `.env`; both pages and the troubleshooting guide say what to do with an old copy.
+- Quickstart and QA checklist: what to do when `python3` is not 3.13.
 - Windows: the version check and the virtual environment use `py -3.13`, and the webhook row in the QA checklist works in every shell.
 - Example 06 asks again for a very long name or an answer that is not one of the age buttons, and `/caps` in example 02 refuses a text that gets too long in capitals. Before, Telegram rejected the bot's reply and the user got no answer.
 - Example 12 ends with links to what you can do next.
