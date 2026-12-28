@@ -35,6 +35,8 @@ Handlers are the core abstraction in **python-telegram-bot**.  A handler tells t
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   # Telegram accepts at most 4,096 characters in one message.
+   MAX_LENGTH = 4096
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
        await update.effective_message.reply_text("Welcome! Use /help to see available commands.")
@@ -52,6 +54,10 @@ Handlers are the core abstraction in **python-telegram-bot**.  A handler tells t
        # Join all arguments passed to the command and convert to uppercase
        if context.args:
            text_caps = ' '.join(context.args).upper()
+           # Uppercase text can be longer than the original: "ß" becomes "SS".
+           if len(text_caps) > MAX_LENGTH:
+               await update.effective_message.reply_text("That is too long. Please send a shorter text.")
+               return
            await update.effective_message.reply_text(text_caps)
        else:
            await update.effective_message.reply_text("Usage: /caps <text>")

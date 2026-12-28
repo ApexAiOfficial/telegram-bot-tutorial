@@ -4,7 +4,7 @@ This example demonstrates the simplest possible Telegram bot.  It listens for th
 
 ## Files
 
-* `bot.py` – the bot source code.  Copy the repository-root `.env.example` into this folder or provide `BOT_TOKEN` via your shell environment.
+* `bot.py` – the bot source code.  It reads `BOT_TOKEN` from the `.env` file in the repository folder.
 
 ## Running the example
 
@@ -12,11 +12,7 @@ This example demonstrates the simplest possible Telegram bot.  It listens for th
    ```bash
    pip install python-telegram-bot==22.8 python-dotenv
    ```
-2. Copy the `.env.example` from the root of this repository and edit it:
-   ```bash
-   cp ../../.env.example .env
-   # then edit .env and set BOT_TOKEN=<your token>
-   ```
+2. Check that the `.env` file in the repository folder contains your `BOT_TOKEN`.  You made it in [stage 01](../../docs/01-absolute-zero-setup.md), and all examples share it.  Don't put a second `.env` into this folder: the bot would read that one instead.
 3. Run the bot:
    ```bash
    python bot.py

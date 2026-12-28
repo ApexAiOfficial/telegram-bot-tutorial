@@ -27,7 +27,8 @@ Many beginners are derailed before they ever write a line of bot code because th
    ```bash
    python3 --version
    ```
-   You should see a supported Python 3 version. For this tutorial, Python 3.13 remains a conservative choice. `python-telegram-bot` v22.8 requires Python 3.10+ and its v22.8 changelog records testing on Python 3.14; verify the current project requirements before choosing a newer interpreter.
+   On Windows (PowerShell), run `py -3.13 --version` instead.
+   You should see `Python 3.13.x`. If another version shows up on macOS or Linux, try `python3.13 --version`, and use `python3.13` instead of `python3` in step 3. For this tutorial, Python 3.13 remains a conservative choice. `python-telegram-bot` v22.8 requires Python 3.10+ and its v22.8 changelog records testing on Python 3.14; verify the current project requirements before choosing a newer interpreter.
 2. **Get the tutorial files.**  `requirements.txt`, `.env.example` and the examples all live in this repository, so clone it instead of starting from an empty folder:
    ```bash
    git clone https://github.com/ApexAiOfficial/telegram-bot-tutorial.git
@@ -39,7 +40,7 @@ Many beginners are derailed before they ever write a line of bot code because th
    python3 -m venv venv
    source venv/bin/activate
    ```
-   On Windows (PowerShell), run `py -m venv venv` and then `venv\Scripts\Activate.ps1` instead. If PowerShell refuses to run the script, allow local scripts for your user once with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
+   On Windows (PowerShell), run `py -3.13 -m venv venv` and then `venv\Scripts\Activate.ps1` instead. If PowerShell refuses to run the script, allow local scripts for your user once with `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
    You should now see `(venv)` at the start of your shell prompt.
 4. **Install dependencies**:
    ```bash
@@ -49,6 +50,7 @@ Many beginners are derailed before they ever write a line of bot code because th
    ```bash
    cp .env.example .env
    ```
+   Do this only once: copying again would replace your token with the empty template. All examples share this one file.
    Open `.env` in a text editor and set `BOT_TOKEN` to the token you will generate in the next step.  Leave `ADMIN_IDS` empty; stage 09 shows you how to find your own user ID.
 6. **Create your bot using BotFather**:
    * Open Telegram and start a chat with [@BotFather](https://t.me/BotFather).
@@ -59,7 +61,7 @@ Many beginners are derailed before they ever write a line of bot code because th
 
 ## Verify it
 
-* Running `python3 --version` outputs `3.13.x`.
+* With `(venv)` in your prompt, `python --version` shows `Python 3.13.x` on every system.
 * `pip install -r requirements.txt` completes without errors.
 * Your `.env` file contains a valid `BOT_TOKEN`.
 * The project directory contains `.env`, `.env.example`, `.gitignore`, `requirements.txt` and this `docs/` folder.
@@ -79,7 +81,7 @@ You set up a clean Python environment, installed the dependencies and obtained a
 
 Refer to the [troubleshooting guide](troubleshooting.md) if you encounter:
 
-- `python3: command not found` – Python is not installed or not in your PATH.
+- `python3: command not found` – Python is not installed or not in your PATH. On Windows the command is `py -3.13`, and inside the virtual environment it is `python` on every system.
 - `ModuleNotFoundError: No module named 'telegram'` – dependencies were not installed or the venv is not active.
 - Invalid token errors – see the BotFather section and the troubleshooting entry on invalid tokens.
 
