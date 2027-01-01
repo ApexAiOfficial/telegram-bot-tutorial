@@ -27,7 +27,7 @@ DigitalOcean documents `*.ondigitalocean.app` as the App Platform starter-domain
 
 PTB's `run_webhook()` receives `WEBHOOK_URL` and `WEBHOOK_SECRET` and registers the webhook during startup. Verify with Telegram `getWebhookInfo` after deployment; the [VPS guide](vps-generic.md#step-6--check-the-webhook) shows a way that keeps the token out of your shell history. The address should be your app's own, ending in `/webhook`. If it isn't, put the address App Platform shows into `WEBHOOK_URL` and deploy again.
 
-## Pricing note (checked 2026-12-17)
+## Pricing note (checked 2027-01-01)
 
 DigitalOcean currently provides a free App Platform tier for apps composed only of static-site components. Web services/workers/jobs use paid compute. Recheck [App Platform pricing](https://docs.digitalocean.com/products/app-platform/details/pricing/) before deployment.
 

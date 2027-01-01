@@ -64,6 +64,7 @@ telegram-bot-tutorial/
 ├── CHANGELOG.md            ← release history
 ├── REVALIDATION.md         ← revalidation policy and checked sources
 ├── REVALIDATION_SNAPSHOT.md← snapshot of current versions/pricing
+├── .dockerignore           ← keeps secrets and saved data out of Docker builds
 ├── .gitignore              ← ignores secrets, caches and virtual envs
 ├── .gitattributes          ← counts examples/ as code for GitHub's language stats
 ├── .env.example            ← template for environment variables

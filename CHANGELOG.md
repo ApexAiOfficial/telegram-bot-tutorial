@@ -2,10 +2,21 @@
 
 All notable changes to this project will be documented in this file.  Dates are in UTC.
 
-## [Unreleased]
+## [0.2.0] - 2027-01-01
 
 ### Fixed
 
+- Example 12: no logging and no error handler, so after an error the user got no answer. It now has the setup of example 09, which also keeps the token out of the logs. Pressing **Show favourite colour** twice no longer counts as an error.
+- Example 10: the container runs the bot as a normal user instead of root.
+- Chapters 3, 6, 7 and 8: the programs in the text are again the same as the files in `examples/`; the check for a missing token was left out. The code in chapter 9 shows its imports.
+- Chapter 4 and example 09: an exception in a handler does not stop the bot. python-telegram-bot logs it and goes on; only the user gets no answer.
+- Chapters 4 and 5, example 11 and troubleshooting: `run_polling()` deletes a webhook by itself when it starts. The usual reason for a conflict is a second running copy.
+- Chapters 4, 6 and 7, the glossary and two diagrams: `Dispatcher` no longer exists in python-telegram-bot; the `Application` does its work.
+- Chapter 9 and the Render guide: python-telegram-bot checks the webhook secret itself and refuses wrong requests.
+- Troubleshooting and chapter 2: bot tokens don't expire, `.env.example` is copied and not renamed, and the webhook example has no page for an HTTP health check.
+- DigitalOcean: the bot needs `WEBHOOK_URL` to start, but the domain exists only after a successful deployment; the guide now uses `${APP_URL}`. `PORT` comes from the platform.
+- Render: the settings are entered before the first deployment, the fields have their current names, and the guide names the log line to look for (`Application started`). Railway: what a first deployment without settings looks like.
+- Diagrams: the deployment decision tree did not render, and the update lifecycle file differed from chapter 0.
 - Example 10: says that Docker is a separate program, how to install and check it, and that the stage can be skipped.
 - Examples 01, 02 and 10 and the QA checklist no longer tell you to copy `.env.example` again. In stage 10 that deleted your token and admin ID, and a copy inside an example folder was read instead of your real `.env`; both pages and the troubleshooting guide say what to do with an old copy.
 - Quickstart and QA checklist: what to do when `python3` is not 3.13.
@@ -32,7 +43,7 @@ All notable changes to this project will be documented in this file.  Dates are 
 - In groups, a bot in privacy mode still receives commands addressed to it; privacy mode is a bot setting (BotFather `/setprivacy`), not a client setting (chapter 6).
 - BotFather does not grant chat rights; the chat's admins do (troubleshooting).
 - Capability map: digital goods are paid only in Telegram Stars; bot menus can also be set through the Bot API; rich messages (Bot API 10.1) are structured text and streamed replies, with buttons since 10.3.
-- Comparisons: the newest Bot API is 10.5 (2026-11-22, checked 2026-12-15).
+- Comparisons: the newest Bot API is 10.5 (2026-11-22, checked 2027-01-01).
 - Stage 01 now clones the repository first. It used to make an empty folder and then install from a `requirements.txt` that was never downloaded.
 - PTB has no `SQLitePersistence` (22.8 ships `BasePersistence`, `DictPersistence` and `PicklePersistence`); chapter 8 and the glossary now describe SQLite as a custom-storage exercise.
 - One virtual-environment name everywhere: `venv`, which `.gitignore` ignores. The QA checklist, the glossary and the VPS guide used `.venv`, which it did not; `.venv/` is now ignored too.
@@ -46,8 +57,9 @@ All notable changes to this project will be documented in this file.  Dates are 
 
 ### Changed
 
+- Every example is now linked from a chapter; 05 and 09 to 12 were not.
 - The README and stage 01 show how to activate the virtual environment in Windows PowerShell.
-- Revalidation snapshot refreshed on 2026-12-17: Bot API 10.5 (2026-11-22), aiogram 3.34.0 and grammY at Bot API 10.5, PTB 22.8 still the newest release (native Bot API 10.0, pin kept). The comparison rows and the Railway and DigitalOcean pricing notes were rechecked the same day.
+- Revalidation snapshot refreshed on 2027-01-01: Bot API 10.5 (2026-11-22), aiogram 3.34.0 and grammY at Bot API 10.5, PTB 22.8 still the newest release (native Bot API 10.0, pin kept). The framework rows, the Render, Railway, DigitalOcean and Fly.io rows and the pricing notes were rechecked the same day.
 
 ## [0.1.0] - 2026-06-16
 
