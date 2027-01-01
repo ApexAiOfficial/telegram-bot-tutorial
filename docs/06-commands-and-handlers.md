@@ -35,6 +35,9 @@ Handlers are the core abstraction in **python-telegram-bot**.  A handler tells t
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
+
    # Telegram accepts at most 4,096 characters in one message.
    MAX_LENGTH = 4096
 

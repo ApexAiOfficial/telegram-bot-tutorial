@@ -35,6 +35,8 @@ Bots become more user-friendly when they offer buttons for common actions.  Inli
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
        keyboard = [
@@ -42,9 +44,7 @@ Bots become more user-friendly when they offer buttons for common actions.  Inli
            [InlineKeyboardButton("Show help", callback_data="HELP")],
        ]
        reply_markup = InlineKeyboardMarkup(keyboard)
-       await update.effective_message.reply_text(
-           "Choose an action:", reply_markup=reply_markup
-       )
+       await update.effective_message.reply_text("Choose an action:", reply_markup=reply_markup)
 
    def main() -> None:
        application = Application.builder().token(TOKEN).build()
@@ -86,6 +86,8 @@ Callback queries require two things: a handler that matches `CallbackQueryHandle
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
        keyboard = [

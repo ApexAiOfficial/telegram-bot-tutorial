@@ -34,6 +34,9 @@ Sometimes you need commands that only certain users can run (e.g. `/shutdown`). 
 
 ```python
 import os
+from telegram import Update
+from telegram.ext import ContextTypes
+
 ADMIN_IDS = {int(uid) for uid in os.getenv("ADMIN_IDS", "").split(",") if uid}
 
 async def admin_only(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

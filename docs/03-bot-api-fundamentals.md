@@ -15,7 +15,7 @@ The Telegram Bot API defines how your bot communicates with Telegram’s servers
 
 ## Code/files involved
 
-* `examples/01-echo-bot/bot.py` – the Python script you will create in this stage.
+* `examples/01-echo-bot/bot.py` – the Python script of this stage.
 * `.env` – contains your `BOT_TOKEN`.
 
 ## Run it
@@ -24,23 +24,25 @@ The Telegram Bot API defines how your bot communicates with Telegram’s servers
    ```bash
    cd examples/01-echo-bot
    ```
-2. **Create `bot.py`** with the following content:
+2. **Write `bot.py`** with the following content.  The folder and a finished `bot.py` are already in the repository, so you can also just read and run that file:
    ```python
    import os
    from dotenv import load_dotenv
    from telegram import Update
    from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 
-   # Load environment variables
+   # Load environment variables from .env
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
        """Send a welcome message when the /start command is issued."""
        await update.effective_message.reply_text("Hello! I will echo your messages. Send me something.")
 
    async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-       """Echo the user message."""
+       """Echo the user message back to them."""
        if update.message and update.message.text:
            await update.message.reply_text(update.message.text)
 
@@ -73,7 +75,7 @@ You wrote a minimal bot using `python-telegram-bot`.  You imported `Application`
 
 ## Common mistakes
 
-- **Forgetting to load the `.env` file.** Without `load_dotenv()` the token may be `None`, causing authentication errors.
+- **Forgetting to load the `.env` file.** Without `load_dotenv()` the bot does not see your token and stops with `BOT_TOKEN is missing`.
 - **Using `print(update.message.text)` instead of replying.** Your bot must use `reply_text` to send messages via the Bot API.
 - **Not excluding commands from the echo handler.** If you don’t use `~filters.COMMAND`, the bot also echoes commands it has no handler for, such as `/hello`.  If the echo handler is added before the `/start` handler, it even answers `/start` itself.
 

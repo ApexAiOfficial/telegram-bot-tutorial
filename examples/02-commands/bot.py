@@ -36,6 +36,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     await update.effective_message.reply_text(text)
 
 async def caps(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    # Join all arguments passed to the command and convert to uppercase
     if context.args:
         text_caps = ' '.join(context.args).upper()
         # Uppercase text can be longer than the original: "ß" becomes "SS".
@@ -47,6 +48,7 @@ async def caps(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.effective_message.reply_text("Usage: /caps <text>")
 
 async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    # Echo any non-command text
     if update.message and update.message.text:
         await update.message.reply_text(update.message.text)
 
