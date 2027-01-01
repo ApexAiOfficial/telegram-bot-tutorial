@@ -1,8 +1,8 @@
-# Revalidation Snapshot — 2026-12-17
+# Revalidation Snapshot — 2027-01-01
 
 Timezone context: dates are UTC, as in the changelog.
 
-This snapshot records materially volatile external claims rechecked on **December 17, 2026** against primary project/platform documentation. Re-run this bounded check before a later public release.
+This snapshot records materially volatile external claims rechecked on **January 1, 2027** against primary project/platform documentation. Re-run this bounded check before a later public release.
 
 | Item | Checked value | Primary evidence | Publication note |
 |---|---|---|---|

@@ -46,6 +46,7 @@ Stop the last bot with Ctrl+C first: two copies with the same token block each o
 
 * Added a Dockerfile using `python:3.13-slim` as the base image.
 * Installed dependencies via `pip install -r requirements.txt` within the container.
+* Ran the bot as the normal user `bot` inside the container instead of root.  The folder `/app` itself belongs to root, so a bot that saves files, such as examples 07 and 12, needs a folder that `bot` may write to.
 * Provided instructions to build and run the image with environment variables.
 
 ## Common mistakes

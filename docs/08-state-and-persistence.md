@@ -42,6 +42,8 @@ Most real bots need to remember things: which step of a conversation the user is
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
    ASK_NAME, ASK_AGE = range(2)
    # The bot repeats the name in its own messages, and a message may hold 4,096 characters.
@@ -128,6 +130,8 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
    ASK_FAVORITE = 0
    # New text messages only: not commands, and not edits of an earlier message.
@@ -139,19 +143,19 @@ In the previous example, `context.user_data` is stored in memory and is lost whe
        favorite = context.user_data.get("favorite_color")
        if favorite:
            await update.effective_message.reply_text(
-               f"Your favorite color is still {favorite}. Send a new one or /cancel."
+               f"Your favourite colour is still {favorite}. Send a new one or /cancel."
            )
        else:
-           await update.effective_message.reply_text("What is your favorite color?")
+           await update.effective_message.reply_text("What is your favourite colour?")
        return ASK_FAVORITE
 
    async def set_favorite(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
        if len(update.message.text) > MAX_LENGTH:
-           await update.message.reply_text("That is too long for a color. Please send a shorter one.")
+           await update.message.reply_text("That is too long for a colour. Please send a shorter one.")
            return ASK_FAVORITE
        context.user_data["favorite_color"] = update.message.text
        await update.message.reply_text(
-           f"Got it! I will remember that your favorite color is {update.message.text}."
+           f"Got it! I will remember that your favourite colour is {update.message.text}."
        )
        return ConversationHandler.END
 

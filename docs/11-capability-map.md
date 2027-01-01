@@ -49,4 +49,4 @@ You mapped out the capabilities of the Telegram Bot API and the python-telegram-
 
 ## Next step
 
-Proceed to [glossary](glossary.md) for definitions of common terms or jump to [docs/troubleshooting.md](troubleshooting.md) to prepare for debugging.  When you are ready to deploy, consult the appropriate file under `deployment/`.
+Run [example 12](../examples/12-capstone/README.md), the capstone: it joins buttons, a conversation, saved data and logging in one bot.  Then proceed to [glossary](glossary.md) for definitions of common terms or jump to [docs/troubleshooting.md](troubleshooting.md) to prepare for debugging.  When you are ready to deploy, consult the appropriate file under `deployment/`.

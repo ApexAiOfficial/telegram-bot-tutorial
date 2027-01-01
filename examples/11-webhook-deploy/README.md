@@ -43,4 +43,4 @@ Set the same four values in the platform's secret/environment-variable UI. The s
 - Omitting the webhook path from `WEBHOOK_URL`.
 - Leaving `WEBHOOK_SECRET` blank; this example intentionally refuses to start.
 - Binding to localhost or a hard-coded port when the platform injects `PORT`.
-- Trying to use long polling while a Telegram webhook is still configured.
+- Leaving this bot running while you start a polling example with the same token.

@@ -34,6 +34,9 @@ Sometimes you need commands that only certain users can run (e.g. `/shutdown`). 
 
 ```python
 import os
+from telegram import Update
+from telegram.ext import ContextTypes
+
 ADMIN_IDS = {int(uid) for uid in os.getenv("ADMIN_IDS", "").split(",") if uid}
 
 async def admin_only(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -48,7 +51,7 @@ async def admin_only(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
 ### 4. Validate webhooks
 
-When running a webhook you can set a **secret token** so that Telegram includes an `X-Telegram-Bot-Api-Secret-Token` header with each request.  Check this header in your code before processing the update.  This prevents random HTTP requests from being treated as updates.
+When running a webhook you can set a **secret token** so that Telegram includes an `X-Telegram-Bot-Api-Secret-Token` header with each request.  When you pass `secret_token` to `run_webhook()`, as [example 11](../examples/11-webhook-deploy/README.md) does, PTB checks the header for you and refuses requests without the right value.  With your own web server, check it in your code before processing the update.  This prevents random HTTP requests from being treated as updates.
 
 ### 5. Handle sensitive data carefully
 
@@ -79,4 +82,4 @@ Security is a cross-cutting concern.  It affects every stage from the initial se
 
 ## Next step
 
-Proceed to [10 – Hosting and Deployment](10-hosting-and-deployment.md) to learn how to run your bot publicly and configure webhooks on supported platforms.
+Run [example 08](../examples/08-admin-command/README.md) (admin command) and [example 09](../examples/09-logging-errors/README.md) (logging and errors) to see these practices in a bot.  Then proceed to [10 – Hosting and Deployment](10-hosting-and-deployment.md) to learn how to run your bot publicly and configure webhooks on supported platforms.

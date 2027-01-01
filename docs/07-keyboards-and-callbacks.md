@@ -35,6 +35,8 @@ Bots become more user-friendly when they offer buttons for common actions.  Inli
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
        keyboard = [
@@ -42,9 +44,7 @@ Bots become more user-friendly when they offer buttons for common actions.  Inli
            [InlineKeyboardButton("Show help", callback_data="HELP")],
        ]
        reply_markup = InlineKeyboardMarkup(keyboard)
-       await update.effective_message.reply_text(
-           "Choose an action:", reply_markup=reply_markup
-       )
+       await update.effective_message.reply_text("Choose an action:", reply_markup=reply_markup)
 
    def main() -> None:
        application = Application.builder().token(TOKEN).build()
@@ -86,6 +86,8 @@ Callback queries require two things: a handler that matches `CallbackQueryHandle
 
    load_dotenv()
    TOKEN = os.getenv("BOT_TOKEN")
+   if not TOKEN:
+       raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
        keyboard = [
@@ -144,8 +146,10 @@ If nothing happens when pressing a button:
 
 ## Where it fits in the lifecycle
 
-This chapter extends the handler layer with **callback queries**.  Updates triggered by button presses still go through the same pipeline: **Update → Dispatcher → Handler → Response**.
+This chapter extends the handler layer with **callback queries**.  Updates triggered by button presses still go through the same pipeline: **Update → Application → Handler → Response**.
 
 ## Next step
 
-Proceed to [08 – State and Persistence](08-state-and-persistence.md) to learn how to keep track of user conversations and store data between sessions.
+[Example 05](../examples/05-structured-handlers/README.md) has no chapter of its own.  It is the same kind of button menu, split into three files; look at it now to see how a growing bot stays readable.
+
+Then proceed to [08 – State and Persistence](08-state-and-persistence.md) to learn how to keep track of user conversations and store data between sessions.

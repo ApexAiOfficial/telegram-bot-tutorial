@@ -59,9 +59,9 @@ For this tutorial's public webhook lane:
 
 ## Switching safely
 
-Telegram does not use long polling while a webhook is configured. Remove the webhook before returning to polling. `drop_pending_updates=True` **deletes queued updates**, so choose it only when discarding those updates is intentional.
+Telegram does not use long polling while a webhook is configured. To go back to polling, stop the webhook bot and start the polling one: PTB's `run_polling()` removes the webhook when it starts and keeps the queued updates. `drop_pending_updates=True` **deletes queued updates**, so choose it only when discarding those updates is intentional.
 
-Example that preserves queued updates:
+Without `run_polling()`, for example in your own script, remove the webhook yourself. This preserves queued updates:
 
 ```python
 await bot.delete_webhook(drop_pending_updates=False)
@@ -71,7 +71,7 @@ Use `True` only when you have deliberately decided that old queued updates shoul
 
 ## Common mistakes
 
-- Trying to use polling while a webhook is still configured.
+- Calling `getUpdates` yourself while a webhook is still configured, or leaving the webhook bot running next to the polling one.
 - Treating webhooks as a universal production requirement instead of a hosting trade-off.
 - Making the public webhook secret optional.
 - Assuming a webhook is a persistent Telegram-to-app connection; it is request-based HTTP delivery.

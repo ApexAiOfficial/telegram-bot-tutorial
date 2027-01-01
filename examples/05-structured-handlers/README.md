@@ -12,7 +12,7 @@ As your bot grows, organising your code into modules improves readability and ma
 
 ## Running the example
 
-1. Create a `.env` file with `BOT_TOKEN` (see previous examples).
+1. Check that the `.env` file in the repository folder contains your `BOT_TOKEN`; all examples share it.
 2. Install dependencies if you haven’t already:
    ```bash
    pip install python-telegram-bot==22.8 python-dotenv

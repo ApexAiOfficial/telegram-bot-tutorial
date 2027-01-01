@@ -10,7 +10,7 @@ This glossary defines key terms used throughout the tutorial.  Refer to it whene
 | **command** | A message beginning with a slash (`/`) that invokes a specific bot action (e.g. `/start`). |
 | **handler** | A function that processes incoming updates.  In python-telegram-bot, handlers are registered on an `Application` and triggered by filters. |
 | **filter** | A rule that determines which updates a handler should receive.  For example, `filters.TEXT & ~filters.COMMAND` matches text messages that are not commands. |
-| **dispatcher** | The component within the `Application` that routes updates to the appropriate handlers. |
+| **dispatcher** | The part that routes updates to the appropriate handlers.  Since python-telegram-bot 20 the `Application` does this itself, and the old `Dispatcher` class is gone. |
 | **callback query** | A special type of update generated when a user presses an inline keyboard button.  It contains the button’s callback data. |
 | **ConversationHandler** | A class in python-telegram-bot that manages multi-step dialogues.  It maps user responses to states and transitions. |
 | **persistence** | The ability to save and restore bot state across restarts.  PTB provides `DictPersistence` and `PicklePersistence`, plus `BasePersistence` for writing your own (for example, on SQLite). |
