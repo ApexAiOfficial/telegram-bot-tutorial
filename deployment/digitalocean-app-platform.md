@@ -21,6 +21,17 @@ Set these before the first deployment, because the bot stops at once without the
 | `ADMIN_IDS` | Comma-separated admin IDs | Optional |
 | `PORT` | Provided by App Platform (do **not** set) | It holds the service's **HTTP Port**, 8080 unless you change it; the example reads it |
 
+### If the first deployment fails
+
+DigitalOcean's documentation does not say whether `${APP_URL}` already has a value before the first successful deployment. If it doesn't, the log shows `WEBHOOK_URL must be a public HTTPS URL`. Then get the address first, with a small web page in place of the bot:
+
+1. Change the run command to `python -m http.server 8080 --directory docs`. It shows only this repository's `docs` folder. If you changed the **HTTP Port**, use that number instead of 8080.
+2. Deploy. After a successful deployment, App Platform shows the app's address, which ends in `.ondigitalocean.app`.
+3. Set `WEBHOOK_URL` to that address with `/webhook` at the end, for example `https://your-app.ondigitalocean.app/webhook`.
+4. Change the run command back to `python examples/11-webhook-deploy/bot.py` and deploy again.
+
+Don't put in an address that isn't yours to get the bot started: the bot would register it with Telegram, and your users' messages would go there.
+
 DigitalOcean documents `*.ondigitalocean.app` as the App Platform starter-domain family. `digitaloceanspaces.com` is not an App Platform ingress domain. See [App Platform domain documentation](https://docs.digitalocean.com/products/app-platform/how-to/manage-domains/).
 
 ## 3. Webhook registration

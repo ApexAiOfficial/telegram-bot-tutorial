@@ -25,7 +25,7 @@ This capstone example combines several features learned throughout the tutorial:
 
 * Combined inline keyboards and conversation handlers into a cohesive user flow.
 * Added persistent storage using `PicklePersistence`.
-* Added the logging setup and the error handler from example 09, so an error is logged, without the bot token, and the user gets an answer.
+* Added the logging setup and the error handler from example 09, so an error is logged, with the bot token replaced, and the user gets an answer.
 * Pressing **Show favourite colour** twice is not an error: Telegram refuses an edit that changes nothing, and the bot ignores exactly that answer.
 * Allowed re-entering the conversation handler when pressing **Update favourite colour** again.
 

@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.  Dates are 
 
 ### Fixed
 
-- Example 12: no logging and no error handler, so after an error the user got no answer. It now has the setup of example 09, which also keeps the token out of the logs. Pressing **Show favourite colour** twice no longer counts as an error.
+- Example 12: no logging and no error handler, so after an error the user got no answer. It now has the setup of example 09, which also hides the token in the logs. Pressing **Show favourite colour** twice no longer counts as an error.
 - Example 10: the container runs the bot as a normal user instead of root.
 - Chapters 3, 6, 7 and 8: the programs in the text are again the same as the files in `examples/`; the check for a missing token was left out. The code in chapter 9 shows its imports.
 - Chapter 4 and example 09: an exception in a handler does not stop the bot. python-telegram-bot logs it and goes on; only the user gets no answer.
@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.  Dates are 
 - Chapters 4, 6 and 7, the glossary and two diagrams: `Dispatcher` no longer exists in python-telegram-bot; the `Application` does its work.
 - Chapter 9 and the Render guide: python-telegram-bot checks the webhook secret itself and refuses wrong requests.
 - Troubleshooting and chapter 2: bot tokens don't expire, `.env.example` is copied and not renamed, and the webhook example has no page for an HTTP health check.
-- DigitalOcean: the bot needs `WEBHOOK_URL` to start, but the domain exists only after a successful deployment; the guide now uses `${APP_URL}`. `PORT` comes from the platform.
+- DigitalOcean: the bot needs `WEBHOOK_URL` to start, but the domain exists only after a successful deployment; the guide now uses `${APP_URL}` and has a second way if that address is not there yet. `PORT` comes from the platform.
 - Render: the settings are entered before the first deployment, the fields have their current names, and the guide names the log line to look for (`Application started`). Railway: what a first deployment without settings looks like.
 - Diagrams: the deployment decision tree did not render, and the update lifecycle file differed from chapter 0.
 - Example 10: says that Docker is a separate program, how to install and check it, and that the stage can be skipped.
@@ -38,6 +38,7 @@ All notable changes to this project will be documented in this file.  Dates are 
 - VPS guide: Git is installed, Nginx is set up before the certificate is requested, a complete systemd service is included, and the webhook check no longer puts the token on a command line.
 - Render: the new plan name, and Python 3.14 as Render's default for new services. Fly.io: its free plan is a small monthly credit, not a free server. Rate limits: wait as long as `retry_after` says.
 - Examples 09 and 11 no longer write the bot token to the logs. With the root logger at `INFO`, `httpx` logged every Bot API request URL, and those URLs contain the token; both examples now set the `httpx` logger to `WARNING`, as the python-telegram-bot examples do.
+- Examples 09, 11 and 12: when Telegram rejects the token, python-telegram-bot puts that token into its error text. These examples now replace the token in every log line and end with a plain message.
 - The webhook header name `X-Telegram-Bot-Api-Secret-Token` (and words such as `python-dotenv`) used non-breaking hyphens (U+2011), so text copied from the docs did not match; every file now uses plain ASCII hyphens.
 - Polling while a webhook is set gives a conflict error, not duplicate updates (chapter 4, troubleshooting).
 - In groups, a bot in privacy mode still receives commands addressed to it; privacy mode is a bot setting (BotFather `/setprivacy`), not a client setting (chapter 6).

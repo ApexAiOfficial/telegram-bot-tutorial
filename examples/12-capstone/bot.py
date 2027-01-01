@@ -12,7 +12,7 @@ import logging
 import os
 from dotenv import load_dotenv
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.error import BadRequest
+from telegram.error import BadRequest, InvalidToken
 from telegram.ext import (
     Application,
     CommandHandler,
@@ -29,12 +29,21 @@ TOKEN = os.getenv("BOT_TOKEN")
 if not TOKEN:
     raise RuntimeError("BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN.")
 
-logging.basicConfig(
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    level=logging.INFO,
+
+class HideTokenFormatter(logging.Formatter):
+    """Replace the bot token in every log line, error details included."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        return super().format(record).replace(TOKEN, "[BOT_TOKEN]")
+
+
+log_handler = logging.StreamHandler()
+log_handler.setFormatter(
+    HideTokenFormatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 )
+logging.basicConfig(level=logging.INFO, handlers=[log_handler])
 # httpx logs every request URL at INFO, and Bot API URLs contain the bot token.
-# Keep it at WARNING so the token never ends up in your logs.
+# Keep it at WARNING: the log stays short, and the URLs stay out of it.
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
@@ -129,7 +138,13 @@ def main() -> None:
     application.add_handler(conv_handler)
     application.add_handler(CallbackQueryHandler(show_favorite, pattern="^SHOW$"))
     application.add_error_handler(error_handler)
-    application.run_polling()
+    try:
+        application.run_polling()
+    except InvalidToken:
+        # The library puts the token into this error's text. End with our own text instead.
+        raise SystemExit(
+            "Telegram rejected BOT_TOKEN. Check it in .env, or get a new one from @BotFather."
+        ) from None
 
 
 if __name__ == "__main__":
