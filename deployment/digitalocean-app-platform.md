@@ -25,7 +25,7 @@ Set these before the first deployment, because the bot stops at once without the
 
 DigitalOcean's documentation does not say whether `${APP_URL}` already has a value before the first successful deployment. If it doesn't, the log shows `WEBHOOK_URL must be a public HTTPS URL`. Then get the address first, with a small web page in place of the bot:
 
-1. Change the run command to `python -m http.server 8080 --directory docs`. It shows only this repository's `docs` folder. If you changed the **HTTP Port**, use that number instead of 8080.
+1. In the app's settings, open the web service and change its run command to `python -m http.server 8080 --directory docs`. It shows only this repository's `docs` folder. If you changed the **HTTP Port**, use that number instead of 8080.
 2. Deploy. After a successful deployment, App Platform shows the app's address, which ends in `.ondigitalocean.app`.
 3. Set `WEBHOOK_URL` to that address with `/webhook` at the end, for example `https://your-app.ondigitalocean.app/webhook`.
 4. Change the run command back to `python examples/11-webhook-deploy/bot.py` and deploy again.
