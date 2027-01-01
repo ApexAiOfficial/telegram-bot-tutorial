@@ -27,4 +27,4 @@ This is the first runnable example.  It introduces `CommandHandler` for `/start`
 
 - Not creating a `.env` file with your bot token.
 - Forgetting to activate your virtual environment before running the bot.
-- Leaving the echo handler too broad (e.g. not excluding commands).  This is corrected in later examples.
+- Leaving the echo handler too broad (e.g. not excluding commands).  This example excludes them with `~filters.COMMAND`.

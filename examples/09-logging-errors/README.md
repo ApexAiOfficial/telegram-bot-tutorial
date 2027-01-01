@@ -25,4 +25,4 @@ This example introduces **logging** and a custom error handler.  Logging is esse
 ## Common mistakes
 
 - Logging sensitive information such as tokens or entire update payloads.  Limit log output to error details and messages.
-- Forgetting to register the error handler; without it, unhandled exceptions stop the bot.
+- Forgetting to register the error handler; without it, `python-telegram-bot` still logs the exception and the bot keeps running, but the user gets no answer.

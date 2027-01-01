@@ -50,7 +50,7 @@ You created a Telegram bot with BotFather and learned how to store its token sec
 
 Refer to the [troubleshooting guide](troubleshooting.md) if you encounter:
 
-- `Unauthorized` errors – your token may be invalid or expired.
+- `Unauthorized` errors – your token may be wrong or revoked.  Tokens don't expire by themselves.
 - Bot not appearing in search – the username may not end in `bot` or may be pending Telegram’s propagation.
 
 ## Where it fits in the lifecycle

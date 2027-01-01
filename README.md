@@ -7,10 +7,10 @@ Welcome to the **Telegram Bot Tutorial** repository. This project is a comprehe
 * **Set up your environment** using Python 3.13 and a virtual environment (`venv`).
 * **Create a bot** using BotFather and keep its token secret with a `.env` file and `.gitignore`.
 * **Understand the Telegram Bot API** and the lifecycle of an update: from user input, through Telegram’s servers, to your backend, into a handler, through your business logic and back to the user.  The mental model introduced in `docs/00-overview-and-mental-model.md` appears in both prose and diagram form.
-* **Build bots incrementally.** Start with a simple echo bot, then add command handling, inline keyboards, callback queries, conversation state, persistence and admin-only commands.  Each stage is a runnable example in `examples/` with a corresponding tutorial chapter in `docs/`.
+* **Build bots incrementally.** Start with a simple echo bot, then add command handling, inline keyboards, callback queries, conversation state, persistence and admin-only commands.  Each stage is a runnable example in `examples/`; the chapters in `docs/` explain them and say when to run which one.
 * **Compare long polling and webhooks** and learn when to use each.  Develop locally with polling and deploy publicly with webhooks.  See the [Comparisons Reference](docs/comparisons.md) for framework, hosting, and persistence matrices.
 * **Deploy a bot** using the canonical PaaS (Render’s paid tier) with webhooks.  Learn why the free tier is demo-grade only and why paid services or a VPS are required for reliability ([Render Free web services documentation](https://render.com/docs/free)).
-* **Structure your project** for maintainability.  Stage 5 introduces a modular structure with separate handler and keyboard modules.
+* **Structure your project** for maintainability.  [Example 05](examples/05-structured-handlers/README.md) introduces a modular structure with separate handler and keyboard modules.
 * **Troubleshoot common issues** using our symptom-indexed guide in `docs/troubleshooting.md`.
 * **Adopt a secure and responsible posture**: use `.env` files, protect tokens from logs, enforce admin allowlists, validate webhook secrets, respect rate limits and avoid abusive automation.
 

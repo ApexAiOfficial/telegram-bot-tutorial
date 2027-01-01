@@ -6,7 +6,7 @@ You will extend your bot to support multiple **commands** beyond `/start`.  Comm
 
 ## Why this concept exists
 
-Handlers are the core abstraction in **python-telegram-bot**.  A handler tells the dispatcher “when you see an update matching this filter, call this function”.  Commands provide a simple user interface for features and are automatically recognized by Telegram clients.  Filters keep your handlers focused and prevent unintended triggers.
+Handlers are the core abstraction in **python-telegram-bot**.  A handler tells the application “when you see an update matching this filter, call this function”.  Commands provide a simple user interface for features and are automatically recognized by Telegram clients.  Filters keep your handlers focused and prevent unintended triggers.
 
 ## Prerequisites
 
@@ -103,7 +103,7 @@ You created new **command handlers** to respond to specific slash commands.  You
 
 - **Not using filters**: Without `~filters.COMMAND`, the echo handler will reply to commands as well, producing confusing duplicate messages.
 - **Forgetting to join arguments**: `context.args` is a list; use `' '.join(context.args)` to reconstruct the full text.
-- **Registering handlers in the wrong order**: Command handlers should come before more generic handlers.  The dispatcher checks handlers in the order they were added.
+- **Registering handlers in the wrong order**: Command handlers should come before more generic handlers.  The application checks handlers in the order they were added.
 
 ## Troubleshooting links
 
@@ -114,7 +114,7 @@ If commands do not trigger:
 
 ## Where it fits in the lifecycle
 
-This chapter focuses on the **handler** layer.  Commands are a special type of message that the dispatcher recognises and routes to your defined function.
+This chapter focuses on the **handler** layer.  Commands are a special type of message that the application recognises and routes to your defined function.
 
 ## Next step
 

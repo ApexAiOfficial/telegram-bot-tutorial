@@ -1,11 +1,9 @@
-%% Update lifecycle diagram
-flowchart LR
-    User([User]) -->|Send message| Telegram
-    Telegram -->|Sends update| Backend[Bot Backend]
-    Backend -->|Dispatches| Dispatcher
-    Dispatcher -->|Routes| Handler
-    Handler -->|Executes| AppLogic[App Logic]
-    AppLogic -->|Writes| State[State/Persistence]
-    AppLogic -->|Calls| BotAPI
-    BotAPI -->|Delivers message| Telegram
-    Telegram -->|Delivers response| User
+%% Diagram shows the flow of a user message through Telegram, your bot backend and back.
+graph TD
+    User["User"] -->|"Sends message via Telegram app"| Telegram["Telegram Platform"]
+    Telegram -->|"Sends Update via Bot API"| Backend["Your Bot Backend"]
+    Backend -->|"Dispatches to Handler"| Handler["Handler"]
+    Handler -->|"Runs app logic"| Logic["App Logic"]
+    Logic -->|"Updates state/persistence"| State["State / Persistence"]
+    Logic -->|"Calls Bot API"| Telegram
+    Telegram -->|"Delivers message to user"| User

@@ -16,8 +16,9 @@ To share your bot with the world you must run it on a publicly accessible server
 ## Concepts/files involved
 
 * `requirements.txt` – lists dependencies for the bot.  Hosting providers use this to install packages.
-* `Dockerfile` (in later examples) – describes containerised deployment.  Only required if you choose Docker-based hosting.
+* `Dockerfile` (in [example 10](../examples/10-docker/README.md), optional) – describes containerised deployment.  Only required if you choose Docker-based hosting.
 * Environment variables – used for `BOT_TOKEN`, `WEBHOOK_URL`, `ADMIN_IDS`, etc.
+* [Example 11](../examples/11-webhook-deploy/README.md) – the bot with a webhook that the guides deploy.
 * `deployment/` guides – detailed instructions for each hosting platform.
 
 ## Choosing a platform

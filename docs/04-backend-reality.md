@@ -15,8 +15,8 @@ When a bot receives an update from Telegram, the framework must parse it, decide
 
 ## Concepts/files involved
 
-* `Application` – orchestrates the event loop and dispatcher.
-* `Dispatcher` – routes updates to handlers based on filters.
+* `Application` – runs the event loop and passes each update to the handler that matches it.  Guides for versions before 20 call this part the `Dispatcher`; that class no longer exists.
+* Handlers and filters – decide which function gets which update.
 * `Context` – object that carries per-update state and helps schedule background jobs.
 * `async` handlers – functions defined with `async def` that can await other coroutines.
 
@@ -40,11 +40,11 @@ Handlers defined with `async def` can `await` other asynchronous functions witho
 
 - **Blocking code**: Avoid long `sleep` calls or CPU-heavy loops inside handlers.  Blocking the event loop delays handling of other messages.
 - **Shared state**: If you store data in a global variable, make sure to handle concurrent access.  For simple bots we use local variables or context to avoid race conditions.
-- **Mixing polling and webhooks**: Only one transport (polling or webhook) can be active at a time.  While a webhook is set, Telegram refuses `getUpdates`: a bot that keeps polling gets a conflict error and receives nothing, while updates go to the webhook.  Delete the webhook before you switch to polling, and stop polling before you set a webhook.
+- **Mixing polling and webhooks**: Only one transport (polling or webhook) can be active at a time.  While a webhook is set, Telegram refuses `getUpdates`: a bot that keeps polling gets a conflict error and receives nothing, while updates go to the webhook.  `run_polling()` deletes a webhook when it starts, so you don't have to do it by hand.  Stop the copy that uses the webhook first, and stop polling before you set a webhook.
 
 ## What just happened
 
-By reading through your own code and the framework docs, you gained a mental model of how updates move through the event loop and dispatcher.  You also learned why asynchronous code matters and how to avoid common concurrency pitfalls.
+By reading through your own code and the framework docs, you gained a mental model of how updates move through the event loop to your handlers.  You also learned why asynchronous code matters and how to avoid common concurrency pitfalls.
 
 ## Common mistakes
 
@@ -57,12 +57,12 @@ By reading through your own code and the framework docs, you gained a mental mod
 If your bot hangs or becomes unresponsive:
 
 - Check for synchronous network requests or database calls inside handlers.  Convert them to asynchronous if possible.
-- Look for exceptions in the console; unhandled exceptions can stop the event loop.
+- Look for exceptions in the console.  An exception in a handler does not stop the bot: python-telegram-bot logs it and goes on with the next update, but the user gets no answer.  [Example 09](../examples/09-logging-errors/README.md) shows how to answer with an error handler.
 - Ensure you are not mixing polling and webhook transports at the same time.
 
 ## Where it fits in the lifecycle
 
-This chapter adds detail to the backend part of the mental model: **Update → Dispatcher → Handler → App logic**.  Understanding this helps you design robust bots.
+This chapter adds detail to the backend part of the mental model: **Update → Application → Handler → App logic**.  Understanding this helps you design robust bots.
 
 ## Next step
 

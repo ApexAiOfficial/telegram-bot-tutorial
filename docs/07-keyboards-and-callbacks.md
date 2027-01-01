@@ -146,8 +146,10 @@ If nothing happens when pressing a button:
 
 ## Where it fits in the lifecycle
 
-This chapter extends the handler layer with **callback queries**.  Updates triggered by button presses still go through the same pipeline: **Update → Dispatcher → Handler → Response**.
+This chapter extends the handler layer with **callback queries**.  Updates triggered by button presses still go through the same pipeline: **Update → Application → Handler → Response**.
 
 ## Next step
 
-Proceed to [08 – State and Persistence](08-state-and-persistence.md) to learn how to keep track of user conversations and store data between sessions.
+[Example 05](../examples/05-structured-handlers/README.md) has no chapter of its own.  It is the same kind of button menu, split into three files; look at it now to see how a growing bot stays readable.
+
+Then proceed to [08 – State and Persistence](08-state-and-persistence.md) to learn how to keep track of user conversations and store data between sessions.
