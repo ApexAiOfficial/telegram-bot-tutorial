@@ -7,7 +7,9 @@ Railway is an optional comparison path. For this tutorial, deploy the webhook ex
 1. Create a Railway project from the GitHub repository.
 2. Ensure dependencies are installed with `pip install -r requirements.txt`.
 3. Set the start command to `python examples/11-webhook-deploy/bot.py`.
-4. Generate a Railway public domain under the service networking settings.
+4. Generate a Railway public domain: open the service's settings, then **Networking** → **Public Networking** → **Generate Domain**.
+
+A deployment that starts before the variables below are set stops with a message such as `BOT_TOKEN is missing`. That is expected; it works after you add them and redeploy.
 
 ## 2. Environment variables
 

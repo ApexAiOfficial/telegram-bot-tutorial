@@ -13,8 +13,8 @@ This guide shows how to deploy your bot using the **Render** platform.  Render i
 1. Log in to the Render dashboard.
 2. Click **New** → **Web Service**.
 3. Connect your GitHub account and select the repository containing your bot.
-4. Choose a **Name** for the service (e.g. `telegram-bot-tutorial`).  Render will generate a default domain like `telegram-bot-tutorial.onrender.com`.
-5. Select **Environment** as “Python”.
+4. Choose a **Name** for the service (e.g. `telegram-bot-tutorial`).  Render will generate a default domain like `telegram-bot-tutorial.onrender.com`; it may differ a little if the name is taken, so look at the address shown on the service’s page.
+5. Select **Language** as “Python”.
 6. In **Build Command**, enter:
    ```bash
    pip install -r requirements.txt
@@ -26,9 +26,11 @@ This guide shows how to deploy your bot using the **Render** platform.  Render i
    Adjust the path if your main script is elsewhere.
 8. Choose a **paid** plan; the smallest one (0.5 CPU, 512 MB, formerly called Starter) is enough.  The free plan is for demos only and will spin down.  See [Render’s plan names](https://render.com/docs/compute-plans-update).
 
+Don’t deploy yet: the bot stops at once if its settings are missing.
+
 ## Step 2 – Configure environment variables
 
-Set the following environment variables under the **Environment** section:
+On the same page, set the following environment variables (they are under **Advanced**).  Later you find them on the service’s **Environment** page:
 
 | Variable | Value | Notes |
 |---|---|---|
@@ -55,8 +57,8 @@ If you later put the bot behind your own web framework with a tested `GET /healt
 
 ## Step 5 – Deploy and verify
 
-1. Click **Create Web Service**.  Render will build the image and start your bot.
-2. Monitor the **Logs** tab for startup output and error messages.  Look for a message indicating that the webhook is set.
+1. Click **Deploy web service**.  Render will build the image and start your bot.
+2. Monitor the **Logs** tab for startup output and error messages.  Look for `Application started`: the bot writes that line only after Telegram has accepted the webhook.  If the service got another address than you put into `WEBHOOK_URL`, correct the variable and deploy again.
 3. Send a message to your bot on Telegram.  It should respond as defined in your code.
 
 ## Limitations of the free tier
@@ -70,6 +72,6 @@ Files are a separate problem, and not only on the free tier: every Render servic
 * **Bot doesn’t respond**: Check the webhook status using `getWebhookInfo`.  Ensure the URL is correct and uses `https://`.
 * **502/504 errors**: Your bot may be listening on the wrong port.  Make sure your code listens on the `PORT` Render injects.  PTB’s `run_webhook` defaults to port 80, so pass the port in, as the example does.
 * **Webhook fails with timeout**: The bot must answer Telegram quickly.  Long tasks should be offloaded to background jobs.
-* **Secret token mismatch**: If you set a `WEBHOOK_SECRET`, verify that your code checks the `X-Telegram-Bot-Api-Secret-Token` header.
+* **Secret token mismatch**: If you set a `WEBHOOK_SECRET`, make sure that `WEBHOOK_SECRET` is the value the running bot started with.  PTB checks the `X-Telegram-Bot-Api-Secret-Token` header itself and answers 403 when it doesn’t match; a restart registers the current secret with Telegram again.
 
-For additional assistance, consult Render’s [official documentation](https://docs.render.com/) and PTB’s [`Application.run_webhook` reference](https://docs.python-telegram-bot.org/en/v22.8/telegram.ext.application.html#telegram.ext.Application.run_webhook).
+For additional assistance, consult Render’s [official documentation](https://render.com/docs) and PTB’s [`Application.run_webhook` reference](https://docs.python-telegram-bot.org/en/v22.8/telegram.ext.application.html#telegram.ext.Application.run_webhook).
